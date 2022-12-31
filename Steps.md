@@ -37,6 +37,7 @@ Instalamos las dependencias manejadas por OSRF:
 ~~~
 sudo apt-get install libsdformat9-dev
 sudo apt-get install libignition-msgs5-dev
+sudo apt-get install libignition-transport8-dev
 ~~~
 Si hay algún error de compilación relacionado con la versión de sdformat, ir a el fichero SearchForStuff.cmake (que está dentro de la carpeta cmake) línea 617 y cambiar 9.8 por 9.7.  
 Clonamos el repositorio de gazebo11:
