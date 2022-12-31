@@ -52,4 +52,14 @@ cmake ../
 make -j4
 sudo make install
 ~~~
-
+Luego intentamos ejecutar `gazebo`, si obtenemos error del tipo:  
+gazebo: error while loading shared libraries: libgazebo_common.so.11: cannot open shared object file: No such file or directory   
+Ejecutar:  
+~~~
+echo '/usr/local/lib' | sudo tee /etc/ld.so.conf.d/gazebo.conf
+sudo ldconfig 
+~~~
+Si después de esto obtenemos el error: gzclient: error while loading shared libraries: libQt5Core.so.5: cannot open shared object file: No such file or directory.  
+Ejecutamos:  
+~~~
+~~~
