@@ -68,3 +68,4 @@ Posteriormente en una powerShell con permisos de administrador vamos a cambiar l
 ~~~
 wsl.exe --set-version Ubuntu-20.04 2
 ~~~
+Ahora si ejecutamos `gazebo` en la terminal Ubuntu se abrirá el gui de gazebo.
