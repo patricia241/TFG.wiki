@@ -18,5 +18,18 @@ cd ~
 explorer.exe .
 ~~~
 El siguiente paso es instalar las dependencias de Gazebo:  
-Para aceptar el software de packages.osrfoundation.org:
+1. Para aceptar el software de packages.osrfoundation.org:
+~~~
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+~~~
+2. Configurar y actualizar claves:
+~~~
+wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo apt-get update
+~~~
+3. Instalar prerrequisitos:
+~~~
+wget https://raw.githubusercontent.com/ignition-tooling/release-tools/master/jenkins-scripts/lib/dependencies_archive.sh -O /tmp/dependencies.sh
+GAZEBO_MAJOR_VERSION=version ROS_DISTRO=dummy . /tmp/dependencies.sh
+echo $BASE_DEPENDENCIES $GAZEBO_BASE_DEPENDENCIES | tr -d '\\' | xargs sudo apt-get -y install
 ~~~
