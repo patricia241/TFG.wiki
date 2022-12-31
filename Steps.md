@@ -33,3 +33,7 @@ wget https://raw.githubusercontent.com/ignition-tooling/release-tools/master/jen
 GAZEBO_MAJOR_VERSION=version ROS_DISTRO=dummy . /tmp/dependencies.sh
 echo $BASE_DEPENDENCIES $GAZEBO_BASE_DEPENDENCIES | tr -d '\\' | xargs sudo apt-get -y install
 ~~~
+Clonamos el repositorio de gazebo11:
+~~~
+git clone https://github.com/gazebosim/gazebo-classic.git
+~~~
