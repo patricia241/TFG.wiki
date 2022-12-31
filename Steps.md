@@ -17,3 +17,6 @@ Para saber donde se guardarán los ficheros de Ubuntu en nuestro windows, ejecut
 cd ~
 explorer.exe .
 ~~~
+El siguiente paso es instalar las dependencias de Gazebo:  
+Para aceptar el software de packages.osrfoundation.org:
+~~~
