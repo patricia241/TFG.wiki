@@ -62,4 +62,5 @@ sudo ldconfig
 Si después de esto obtenemos el error: gzclient: error while loading shared libraries: libQt5Core.so.5: cannot open shared object file: No such file or directory.  
 Ejecutamos:  
 ~~~
+sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
 ~~~
