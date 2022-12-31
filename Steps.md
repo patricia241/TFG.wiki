@@ -33,6 +33,11 @@ wget https://raw.githubusercontent.com/ignition-tooling/release-tools/master/jen
 GAZEBO_MAJOR_VERSION=version ROS_DISTRO=dummy . /tmp/dependencies.sh
 echo $BASE_DEPENDENCIES $GAZEBO_BASE_DEPENDENCIES | tr -d '\\' | xargs sudo apt-get -y install
 ~~~
+Instalamos las dependencias manejadas por OSRF:
+~~~
+sudo apt-get install libsdformat9-dev
+~~~
+Si hay algún error de compilación relacionado con la versión de sdformat, ir a el fichero SearchForStuff.cmake (que está dentro de la carpeta cmake) línea 617 y cambiar 9.8 por 9.7.
 Clonamos el repositorio de gazebo11:
 ~~~
 git clone https://github.com/gazebosim/gazebo-classic.git
@@ -41,4 +46,4 @@ mkdir build
 cd build
 cmake ../
 ~~~
-En mi caso al compilar me salía un error de que no encuentra sdformat9, la solución fue ver el sdformat instalado con:
+
