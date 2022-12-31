@@ -37,4 +37,8 @@ Clonamos el repositorio de gazebo11:
 ~~~
 git clone https://github.com/gazebosim/gazebo-classic.git
 cd gazebo-classic
+mkdir build
+cd build
+cmake ../
 ~~~
+En mi caso al compilar me salía un error de que no encuentra sdformat9, la solución fue ver el sdformat instalado con:
