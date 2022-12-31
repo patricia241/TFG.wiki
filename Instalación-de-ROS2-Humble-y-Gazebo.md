@@ -64,3 +64,7 @@ Ejecutamos:
 ~~~
 sudo strip --remove-section=.note.ABI-tag /usr/lib/x86_64-linux-gnu/libQt5Core.so.5
 ~~~
+Posteriormente en una powerShell con permisos de administrador vamos a cambiar la version wsl a wsl2:
+~~~
+wsl.exe --set-version Ubuntu-20.04 2
+~~~
