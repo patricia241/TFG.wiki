@@ -36,4 +36,5 @@ echo $BASE_DEPENDENCIES $GAZEBO_BASE_DEPENDENCIES | tr -d '\\' | xargs sudo apt-
 Clonamos el repositorio de gazebo11:
 ~~~
 git clone https://github.com/gazebosim/gazebo-classic.git
+cd gazebo-classic
 ~~~
