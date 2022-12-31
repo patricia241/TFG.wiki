@@ -12,7 +12,7 @@ Dentro de la nueva terminal Ubuntu-20.04 tras poner usuario y contraseña, se ha
 sudo apt-get update    
 sudo apt-get upgrade
 ~~~
-Para saber donde se guardarán los ficheros de Ubuntu en nuestro windows:
+Para saber donde se guardarán los ficheros de Ubuntu en nuestro windows, ejecutamos los siguientes comandos en nuestra terminal Ubuntu:
 ~~~
 cd ~
 explorer.exe .
