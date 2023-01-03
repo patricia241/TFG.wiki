@@ -31,3 +31,5 @@ Como la intención de este reto no era el ver una simple escena en una pantalla 
 
 Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/video_reto2.jpg?raw=true)](https://youtube.com/shorts/E-EQ_CxTKaU?feature=share)
+
+Si en algún momento se obtiene el error: `To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products.` Enlazar el proyecto siguiendo las siguientes [indicaciones](https://docs.unity.com/authentication/LinkYourProject.html)
