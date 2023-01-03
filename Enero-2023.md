@@ -29,3 +29,4 @@ Como la intención de este reto no era el ver una simple escena en una pantalla 
 2. [Create Simple VR Scene](https://www.youtube.com/watch?v=tmDzusVRpL4&ab_channel=RealaryVR)
 3. [Build and install apk](https://www.youtube.com/watch?v=MJjj-EzMVTc&ab_channel=RealaryVR)  
 
+Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
