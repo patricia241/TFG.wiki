@@ -30,3 +30,4 @@ Como la intención de este reto no era el ver una simple escena en una pantalla 
 3. [Build and install apk](https://www.youtube.com/watch?v=MJjj-EzMVTc&ab_channel=RealaryVR)  
 
 Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/video_reto2.jpg?raw=true)](https://youtube.com/shorts/E-EQ_CxTKaU?feature=share)
