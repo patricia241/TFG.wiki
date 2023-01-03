@@ -23,3 +23,9 @@ adb install "C:\Users\patyc\My project\myapp.apk"
 
 Ahora, en las Oculus pincho en Library -> Unknown Sources -> myapp.apk. El resultado fue el siguiente: 
 ![](https://github.com/patricia241/TFG/blob/main/6FE1B6DC-B21B-4AA6-A21A-4B2B02DE46FB.jpg?raw=true)
+
+Como la intención de este reto no era el ver una simple escena en una pantalla como se muestra en la imagen sino meterte dentro de la escena hecha en Unity, seguí los tutoriales de los siguientes vídeos:  
+1. [Oculus Integration installation](https://www.youtube.com/watch?v=T9PDHioZazM&ab_channel=RealaryVR)
+2. [Create Simple VR Scene](https://www.youtube.com/watch?v=tmDzusVRpL4&ab_channel=RealaryVR)
+3. [Build and install apk](https://www.youtube.com/watch?v=MJjj-EzMVTc&ab_channel=RealaryVR)  
+
