@@ -10,3 +10,16 @@ Me he instalado VirtualBox y en ella Ubuntu 20.04, donde intalaré ros2 Foxy. Tu
 bcdedit /set hypervisorlaunchtype off
 ~~~
 Esto desactiva Hyper-V, después hay que reiniciar el ordenador. En caso de querer volver a activarlo sería el mismo comando pero en lugar de off, auto.
+
+# Reto 2: Visualizar mundo vacío en las Oculus Quest 2
+
+Para ello he seguido las instrucciones de [Meta Quest](https://developer.oculus.com/documentation/unity/book-unity-gsg/) y he seguido tanto el link se SetUp Development Environment como Setup Headset for Development and Testing. En mi caso el path donde se encontraba adb era:  C:\Archivos de programa\Unity\Hub\Editor\2021.3.16f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools.  
+Además he configurado Unity según el siguiente [enlace ](https://developer.oculus.com/documentation/unity/unity-conf-settings/).  
+Tras compilar el programa desde File -> Build Settings -> Build (dentro de la pestaña Android), instalo el apk generado en las Oculus (conectadas al ordenador vía USB):
+~~~
+cd C:\Archivos de programa\Unity\Hub\Editor\2021.3.16f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools
+adb install "C:\Users\patyc\My project\myapp.apk"
+~~~
+
+Ahora, en las Oculus pincho en Library -> Unknown Sources -> myapp.apk. El resultado fue el siguiente: 
+
