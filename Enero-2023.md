@@ -22,4 +22,4 @@ adb install "C:\Users\patyc\My project\myapp.apk"
 ~~~
 
 Ahora, en las Oculus pincho en Library -> Unknown Sources -> myapp.apk. El resultado fue el siguiente: 
-
+![](https://github.com/patricia241/TFG/blob/main/6FE1B6DC-B21B-4AA6-A21A-4B2B02DE46FB.jpg?raw=true)
