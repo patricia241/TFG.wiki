@@ -33,3 +33,7 @@ Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/video_reto2.jpg?raw=true)](https://youtube.com/shorts/E-EQ_CxTKaU?feature=share)
 
 Si en algún momento se obtiene el error: `To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products.` Enlazar el proyecto siguiendo las siguientes [indicaciones](https://docs.unity.com/authentication/LinkYourProject.html).
+
+# Reto 3: Cambiar el color de un cubo en función de lo publicado en un topic
+
+Para ello lo primero que hice es seguir los pasos reflejados en el siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/main/tutorials/ros_unity_integration/setup.md#ros2-environment). Seguí los pasos para ROS2 (asegurarse muy bien al clonar el repositorio de [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) de estar en la rama main-ros2 antes de compilar).
