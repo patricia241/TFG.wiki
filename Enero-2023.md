@@ -37,7 +37,9 @@ Si en algún momento se obtiene el error: `To use Unity's dashboard services, yo
 # Reto 3: Cambiar el color de un cubo en función de lo publicado en un topic
 
 Para ello lo primero que hice es seguir los pasos reflejados en el siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/main/tutorials/ros_unity_integration/setup.md#ros2-environment). Seguí los pasos para ROS2 (asegurarse muy bien al clonar el repositorio de [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) de estar en la rama main-ros2 antes de compilar).  
-Para familiarizarme con el entorno se recomendaba incluir en el repo dos nuevos paquetes de Unity-Robotic-Hub: `unity_robotics_demo` and `unity_robotics_demo_msgs`. Luego tenía que compilar, la compilación la hacía con colcon en una terminal cmd de VisualStudio 2022, tuve un error de módulo de python no encontrado (em). Para solucionarlo ejecuté el siguiente comando:  
+Para familiarizarme con el entorno se recomendaba incluir en el repo dos nuevos paquetes de Unity-Robotic-Hub: `unity_robotics_demo` and `unity_robotics_demo_msgs`. Luego tenía que compilar, la compilación la hacía con colcon en una terminal cmd de VisualStudio 2022, tuve un error de módulo de python no encontrado (em, catkin_pkg y lark). Para solucionarlo ejecuté los siguientes comandos:  
 ~~~
 py -3 -m pip install empy 
+py -3 -m pip install catkin-pkg
+py -3 -m pip install lark
 ~~~
