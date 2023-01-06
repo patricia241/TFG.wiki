@@ -43,3 +43,4 @@ py -3 -m pip install empy
 py -3 -m pip install catkin-pkg
 py -3 -m pip install lark
 ~~~
+Otro problema que me encontré es que para que funcione la conexión ROS, en el sistema en el que corra la aplicación debe haber ROS2 instalado, para ello decidí que lo más sencillo sería que la aplicación corriera en el ordenador (Windows) y simplemente se mostrara en la gafas. Para ello voy a hacer uso de Oculus Link, hay que instalarse la Oculus App en Windows en modo desarrollador y permitir desde la configuración aplicaciones de orígenes desconocidos. Tuve un problema con Oculus Link y era que al introducirme en las Oculus en el Virtual Desktop la pantalla aparecía en negro, busqué en internet y seguí el siguiente [tutorial](https://www.youtube.com/watch?v=ah8dxotubtI&ab_channel=IAmCyrus). 
