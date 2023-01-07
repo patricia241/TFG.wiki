@@ -57,3 +57,4 @@ ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=127.0.0.
 ~~~
 2. Conectar las Oculus al ordenador por OculusLink y darle al play de Unity.  
 El resultado fue:  
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/video_reto2.jpg?raw=true)](https://youtu.be/p-wzkkcEU44)
