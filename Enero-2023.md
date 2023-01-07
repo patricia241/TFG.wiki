@@ -34,7 +34,7 @@ Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
 
 Si en algún momento se obtiene el error: `To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products.` Enlazar el proyecto siguiendo las siguientes [indicaciones](https://docs.unity.com/authentication/LinkYourProject.html).
 
-# Reto 3: Cambiar el color de un cubo en función de lo publicado en un topic
+# Reto 3: Cambiar la orientación de un cubo en función de lo publicado en un topic
 
 Para ello lo primero que hice es seguir los pasos reflejados en el siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/main/tutorials/ros_unity_integration/setup.md#ros2-environment). Seguí los pasos para ROS2 (asegurarse muy bien al clonar el repositorio de [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) de estar en la rama main-ros2 antes de compilar).  
 Para familiarizarme con el entorno se recomendaba incluir en el repo dos nuevos paquetes de Unity-Robotic-Hub: `unity_robotics_demo` and `unity_robotics_demo_msgs`. Luego tenía que compilar, la compilación la hacía con colcon en una terminal cmd de VisualStudio 2022, tuve un error de módulo de python no encontrado (em, catkin_pkg y lark). Para solucionarlo ejecuté los siguientes comandos:  
@@ -45,4 +45,15 @@ py -3 -m pip install lark
 ~~~
 Otro problema que me encontré es que para que funcione la conexión ROS, en el sistema en el que corra la aplicación debe haber ROS2 instalado, para ello decidí que lo más sencillo sería que la aplicación corriera en el ordenador (Windows) y simplemente se mostrara en la gafas. Para ello voy a hacer uso de Oculus Link, hay que instalarse la Oculus App en Windows en modo desarrollador y permitir desde la configuración aplicaciones de orígenes desconocidos. Tuve un problema con Oculus Link y era que al introducirme en las Oculus en el Virtual Desktop la pantalla aparecía en negro, busqué en internet y seguí el siguiente [tutorial](https://www.youtube.com/watch?v=ah8dxotubtI&ab_channel=IAmCyrus).  
 Con OculusIntegration de Unity tuve problemas al usar este método de OculusLink, chasheaba el editor de Unity asique busqué otra solución. Me hice un nuevo proyecto y seguí el siguiente [video](https://www.youtube.com/watch?v=sSD798Ov2oY&ab_channel=GameDevBill).  
-Con esto ya había conseguido volver a adentrarme en el escenario de Unity pero esta vez corriendo en el ordenador, el siguiente paso sería volver a importar todo lo relacionado con ROS al nuevo proyecto.
+Con esto ya había conseguido volver a adentrarme en el escenario de Unity pero esta vez corriendo en el ordenador, el siguiente paso sería volver a importar todo lo relacionado con ROS al nuevo proyecto.  
+Después, seguí los siguientes [pasos](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/main/tutorials/ros_unity_integration/publisher.md) para hacer el publicador que en función del mensaje publicado cambie la orientación de un cubo.  
+Para ejecutarlo hice lo siguiente:  
+1. Abrir una CMD (Terminal de windows) y ejecutar los siguientes comandos:
+~~~
+cd TFG
+call install\setup.bat
+call C:\dev\ros2_foxy\local_setup.bat
+ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=127.0.0.1
+~~~
+2. Conectar las Oculus al ordenador por OculusLink y darle al play de Unity.  
+El resultado fue:  
