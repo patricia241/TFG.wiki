@@ -62,4 +62,4 @@ El resultado fue:
 ## Lo anterior no funcionó, fallaba el registro del publicador. SOLUCIÓN!
 En la máquina virtual con Ubuntu 20.04 creada en VMWare con ros2 Foxy instalado me creé un workspace nuevo dentro del cual me cloné el repo [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) y me cambié a la rama **main-ros**, compilé con colcon build. Posteriormente me bajé las carpetas `tutorials/ros_unity_integration/ros2_packages` del siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/tree/v0.7.0/tutorials/ros_unity_integration/ros2_packages). Para bajarme la carpeta hice uso de [DownGit](https://downgit.github.io/#/home) donde simplemente pegando la url y dando a descargar obtienes un zip con lo que quieres. Pegué dichas carpetas en mi WS en src y volví a compilar.  
 En el siguiente vídeo se muestra la ejecución:  
-[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/reto3.png?raw=true)](https://youtu.be/CBy7H9r3hHk)
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/reto3_solved.png?raw=true)](https://youtu.be/CBy7H9r3hHk)
