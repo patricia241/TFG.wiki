@@ -34,7 +34,7 @@ Gracias a estos tutoriales conseguí entrar dentro de la escena creada:
 
 Si en algún momento se obtiene el error: `To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products.` Enlazar el proyecto siguiendo las siguientes [indicaciones](https://docs.unity.com/authentication/LinkYourProject.html).
 
-# Reto 3: Cambiar la orientación de un cubo en función de lo publicado en un topic
+# Reto 3: Cambiar la orientación de un cubo y publicarlo en un topic
 
 Para ello lo primero que hice es seguir los pasos reflejados en el siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/blob/main/tutorials/ros_unity_integration/setup.md#ros2-environment). Seguí los pasos para ROS2 (asegurarse muy bien al clonar el repositorio de [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) de estar en la rama main-ros2 antes de compilar).  
 Para familiarizarme con el entorno se recomendaba incluir en el repo dos nuevos paquetes de Unity-Robotic-Hub: `unity_robotics_demo` and `unity_robotics_demo_msgs`. Luego tenía que compilar, la compilación la hacía con colcon en una terminal cmd de VisualStudio 2022, tuve un error de módulo de python no encontrado (em, catkin_pkg y lark). Para solucionarlo ejecuté los siguientes comandos:  
@@ -58,3 +58,8 @@ ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=127.0.0.
 2. Conectar las Oculus al ordenador por OculusLink y darle al play de Unity.  
 El resultado fue:  
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/reto3.png?raw=true)](https://youtu.be/p-wzkkcEU44)
+
+## Lo anterior no funcionó, fallaba el registro del publicador. SOLUCIÓN!
+En la máquina virtual con Ubuntu 20.04 creada en VMWare con ros2 Foxy instalado me creé un workspace nuevo dentro del cual me cloné el repo [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) y me cambié a la rama **main-ros**, compilé con colcon build. Posteriormente me bajé las carpetas `tutorials/ros_unity_integration/ros2_packages` del siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/tree/v0.7.0/tutorials/ros_unity_integration/ros2_packages). Para bajarme la carpeta hice uso de [DownGit](https://downgit.github.io/#/home) donde simplemente pegando la url y dando a descargar obtienes un zip con lo que quieres. Pegué dichas carpetas en mi WS en src y volví a compilar.  
+En el siguiente vídeo se muestra la ejecución:  
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/reto3.png?raw=true)](https://youtu.be/CBy7H9r3hHk)
