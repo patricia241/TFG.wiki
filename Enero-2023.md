@@ -63,3 +63,12 @@ El resultado fue:
 En la máquina virtual con Ubuntu 20.04 creada en VMWare con ros2 Foxy instalado me creé un workspace nuevo dentro del cual me cloné el repo [ROS-TCP-Endpoint](https://github.com/Unity-Technologies/ROS-TCP-Endpoint/tree/main-ros2) y me cambié a la rama **main-ros**, compilé con colcon build. Posteriormente me bajé las carpetas `tutorials/ros_unity_integration/ros2_packages` del siguiente [enlace](https://github.com/Unity-Technologies/Unity-Robotics-Hub/tree/v0.7.0/tutorials/ros_unity_integration/ros2_packages). Para bajarme la carpeta hice uso de [DownGit](https://downgit.github.io/#/home) donde simplemente pegando la url y dando a descargar obtienes un zip con lo que quieres. Pegué dichas carpetas en mi WS en src y volví a compilar.  
 En el siguiente vídeo se muestra la ejecución:  
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/reto3_solved.png?raw=true)](https://youtu.be/CBy7H9r3hHk)
+
+# Reto 4: Crear un launcher que me abra un mundo de gazebo
+
+Para ello me he copiado un mundo **cafe.world** del siguiente [enlace](https://drive.google.com/drive/folders/1kM2Ak4DSU5XF2go8Z4eriWQ6YmrRYr5g), tanto el mundo como los modelos. Para ejecutar el launcher del mundo:  
+~~~
+ros2 launch oculus_gz_navigator view_cafe_wrld.launch.py
+~~~
+
+# Reto 5: Crear una camara dentro del mundo y publicar en un topic la imagen que capta
