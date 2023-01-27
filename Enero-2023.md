@@ -81,3 +81,4 @@ Para comenzar me descargué el modelo camera de [osrf/gazebo_models](https://git
     <uri>model://camera</uri>
 </include>
 ~~~
+En /src he hecho el .cpp del plugin (ver el CMakeLists.txt para ver la compilación del plugin). Para añadir el plugin al modelo de la cámara añadí en models/camera/model.sdf la línea `<plugin name="camera_plugin" filename="libcamera_plugin.so"/>` en la línea 45.
