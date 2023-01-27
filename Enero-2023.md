@@ -71,4 +71,6 @@ Para ello me he copiado un mundo **cafe.world** del siguiente [enlace](https://d
 ros2 launch oculus_gz_navigator view_cafe_wrld.launch.py
 ~~~
 
-# Reto 5: Crear una camara dentro del mundo y publicar en un topic la imagen que capta
+# Reto 5: Crear una camara dentro del mundo y publicar en un topic la imagen que capta  
+
+Para comenzar me descargué el modelo camera de [osrf/gazebo_models](https://github.com/osrf/gazebo_models) y lo añadí a la carpeta models.
