@@ -86,7 +86,7 @@ Posteriormente, me he instalado **gazebo_ros_pkgs** con el siguiente comando:
 sudo apt install ros-foxy-gazebo-ros-pkgs
 ~~~
 Seguí el siguiente [tutorial](https://classic.gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros) para ver si ya podía hacer uso de los plugins del paquete instalado. Me fue correctamente.  
-Luego añadí las siguientes líneas dentro del tag <sensor> para hacer uso del plugin libgazebo_ros_camera:
+Luego añadí las siguientes líneas en el model.sdf de mycamera dentro del tag <sensor> para hacer uso del plugin libgazebo_ros_camera:
 ~~~
 <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
   <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
