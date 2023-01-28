@@ -98,4 +98,5 @@ Luego añadí las siguientes líneas en el model.sdf de mycamera dentro del tag 
 </plugin>
 ~~~
 Consulté el siguiente [enlace](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera#gazebo_ros_depth_camera) para saber como usar el plugin en ros2. 
-Luego, para comprobar que suscribiéndome al topic visualizaría la imagen de la cámara añadida al mundo lancé mi mundo con el launcher del reto anterior y con el rviz2 me suscribí, este fue el resultado.
+Luego, para comprobar que suscribiéndome al topic visualizaría la imagen de la cámara añadida al mundo lancé mi mundo con el launcher del reto anterior y con el rviz2 me suscribí, este fue el resultado:  
+![](https://github.com/patricia241/TFG/blob/main-CameraPlugin/wiki_images/rviz2_camera.png?raw=true)
