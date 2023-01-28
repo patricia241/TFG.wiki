@@ -73,12 +73,28 @@ ros2 launch oculus_gz_navigator view_cafe_wrld.launch.py
 
 # Reto 5: Crear una camara dentro del mundo y publicar en un topic la imagen que capta  
 
-Para comenzar me descargué el modelo camera de [osrf/gazebo_models](https://github.com/osrf/gazebo_models) y lo añadí a la carpeta models. Después, añadí el modelo al mundo **cafe.world**, incluyendo las siguientes líneas a partir de la línea 76:
+Para comenzar me descargué el modelo camera de [osrf/gazebo_models](https://github.com/osrf/gazebo_models) y lo añadí a la carpeta models, le cambié el nombre a la carpeta descargada por mycamera. Después, añadí el modelo al mundo **cafe.world**, incluyendo las siguientes líneas a partir de la línea 76:
 ~~~
 <include>
     <name>oculus_camera</name>
     <pose>0 -18 8.0 0 0.523 1.5707</pose>
-    <uri>model://camera</uri>
+    <uri>model://mycamera</uri>
 </include>
 ~~~
-En /src he hecho el .cpp del plugin (ver el CMakeLists.txt para ver la compilación del plugin). Para añadir el plugin al modelo de la cámara añadí en models/camera/model.sdf la línea `<plugin name="camera_plugin" filename="libcamera_plugin.so"/>` en la línea 45.
+Posteriormente, me he instalado **gazebo_ros_pkgs** con el siguiente comando:  
+~~~
+sudo apt install ros-foxy-gazebo-ros-pkgs
+~~~
+Seguí el siguiente [tutorial](https://classic.gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros) para ver si ya podía hacer uso de los plugins del paquete instalado. Me fue correctamente.  
+Luego añadí las siguientes líneas dentro del tag <sensor> para hacer uso del plugin libgazebo_ros_camera:
+~~~
+<plugin name="plugin_name" filename="libgazebo_ros_camera.so">
+  <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
+  <camera_name>global_camera</camera_name>
+  <!-- Set TF frame name. If empty, defaults to link name (i.e. "link_name") -->
+  <frame_name>gazebo_camera_frame</frame_name>
+  <hack_baseline>0.07</hack_baseline>
+  <!-- No need to repeat distortion parameters or to set autoDistortion -->
+</plugin>
+~~~
+Consulté el siguiente [enlace](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera#gazebo_ros_depth_camera) para saber como usar el plugin en ros2. 
