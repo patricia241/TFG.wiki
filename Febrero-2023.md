@@ -1,0 +1,1 @@
+# Hacer una cámara en Gazebo (Ubuntu 20.04) que publique la imagen en un topic y visualizarla en Unity
