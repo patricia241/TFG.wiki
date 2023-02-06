@@ -35,3 +35,4 @@ public class CamScript : MonoBehaviour
 ~~~
 
 En el apartado Hierarchy me creo un UI/RawImage y un Create Empty donde añadiré el script anterior y dentro del apartado RawImage incluiré la RawImage creada.  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/show_image_unity.png?raw=true)
