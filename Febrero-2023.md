@@ -107,7 +107,7 @@ namespace oculus_gz_navigator
 
 } // namespace oculus_gz_navigator
 ~~~
-Y lo añadí al model.sdf de /models/mycamera poniendo la siguiente línea dentro del apartado <model>:  
+Y lo añadí al model.sdf de /models/mycamera poniendo la siguiente línea dentro del apartado **\<model\>**:  
 ~~~
  <!-- Camera position plugin -->
  <plugin name="CameraPositionPlugin" filename="libCameraPositionPlugin.so"></plugin>
