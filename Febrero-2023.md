@@ -39,7 +39,7 @@ En el apartado Hierarchy me creo un UI/RawImage y un Create Empty donde añadir�
 
 # Cambiar la posición de la cámara de Gazebo en función de lo publicado en un topic
 
-Para ello hice mi propio plugin al cual llamé **CameraPlugin**, como era la primera vez que realizaba un plugin, en este caso un ModelPlugin me documenté y fijé de varios ejemplos, aquí dejo los enlaces:  
+Para ello hice mi propio plugin al cual llamé **CameraPositionPlugin**, como era la primera vez que realizaba un plugin, en este caso un ModelPlugin me documenté y fijé de varios ejemplos, aquí dejo los enlaces:  
 - [Tello Robot (plugin)](https://github.com/TIERS/tello-ros2-gazebo/tree/master/tello_ros/tello_gazebo/src)  
 - [Gazebo Link Class Reference](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1physics_1_1Link.html#a4328b63aebe97e678e12effa1101cd77)  
 - [Ignition Math Library](https://osrf-distributions.s3.amazonaws.com/ign-math/api/1.0.0/classignition_1_1math_1_1Vector3.html)  
@@ -113,4 +113,4 @@ Y lo añadí al model.sdf de /models/mycamera poniendo la siguiente línea dentr
  <plugin name="CameraPositionPlugin" filename="libCameraPositionPlugin.so"></plugin>
 ~~~
 Para entender la generación del plugin ver mi CMakeLists.txt. Algo que he aprendido es que se genera un .so que identifica el plugin, este se encuentra en /install/oculus_gz_navigator/lib en el workspace.  
-En cuanto al funcionamiento del plugin es bastante simple de entender, es simplemente un suscriptor al topic **camera_position** cuyo mensaje es del tipo geometry_msgs::msg::Pose. En el callback de este suscriptor lo que se hace es sumar a la posición actual del modelo la que se le indica en el campo position del msg, de tal manera que si el modelo comienza en el (0, 0, 0) y se le manda en position (0, 0, 1) el modelo se elevará en z 1m. También seteo la velocidad linear a 0 cada vez que cambio la posición del modelo en el mundo para evitar la deriva, también bajé la masa de la cámara y la inercia mucho para ayudar a evitar esto. 
+En cuanto al funcionamiento del plugin es bastante simple de entender, es simplemente un suscriptor al topic **camera_position** cuyo mensaje es del tipo geometry_msgs::msg::Pose. En el callback de este suscriptor lo que se hace es sumar a la posición actual del modelo la que se le indica en el campo position del msg, de tal manera que si el modelo comienza en el (0, 0, 0) y se le manda en position (0, 0, 1) el modelo se elevará en z 1m. También seteo la velocidad linear a 0 cada vez que cambio la posición del modelo en el mundo para evitar la deriva, también bajé la masa de la cámara y la inercia mucho para ayudar a evitar esto.  
