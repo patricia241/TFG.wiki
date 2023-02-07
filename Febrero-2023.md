@@ -115,4 +115,4 @@ Y lo añadí al model.sdf de /models/mycamera poniendo la siguiente línea dentr
 Para entender la generación del plugin ver mi CMakeLists.txt. Algo que he aprendido es que se genera un .so que identifica el plugin, este se encuentra en /install/oculus_gz_navigator/lib en el workspace.  
 En cuanto al funcionamiento del plugin es bastante simple de entender, es simplemente un suscriptor al topic **camera_position** cuyo mensaje es del tipo geometry_msgs::msg::Pose. En el callback de este suscriptor lo que se hace es sumar a la posición actual del modelo la que se le indica en el campo position del msg, de tal manera que si el modelo comienza en el (0, 0, 0) y se le manda en position (0, 0, 1) el modelo se elevará en z 1m. También seteo la velocidad linear a 0 cada vez que cambio la posición del modelo en el mundo para evitar la deriva, también bajé la masa de la cámara y la inercia mucho para ayudar a evitar esto.  
 
-[![Watch the video](https://youtu.be/saKNBM4UKpE)
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/prueba_funcionamiento_plugin.png?raw=true)](https://youtu.be/saKNBM4UKpE)
