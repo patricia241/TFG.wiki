@@ -248,7 +248,7 @@ Hay que editar el fichero .bashrc tal que quede algo así:
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/bashrc.png?raw=true)
 
 Se cambia el adaptador de red de la máquina virtual:  
-[AQUI GIF]  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/ezgif-4-a204aff85b.gif?raw=true) 
 
 Se consulta la ip en la máquina virtual:  
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/ip-address.png?raw=true)  
