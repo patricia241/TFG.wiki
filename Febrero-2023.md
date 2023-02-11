@@ -116,3 +116,120 @@ Para entender la generación del plugin ver mi CMakeLists.txt. Algo que he apren
 En cuanto al funcionamiento del plugin es bastante simple de entender, es simplemente un suscriptor al topic **camera_position** cuyo mensaje es del tipo geometry_msgs::msg::Pose. En el callback de este suscriptor lo que se hace es sumar a la posición actual del modelo la que se le indica en el campo position del msg, de tal manera que si el modelo comienza en el (0, 0, 0) y se le manda en position (0, 0, 1) el modelo se elevará en z 1m. También seteo la velocidad linear a 0 cada vez que cambio la posición del modelo en el mundo para evitar la deriva, también bajé la masa de la cámara y la inercia mucho para ayudar a evitar esto.  
 
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/prueba_funcionamiento_plugin.png?raw=true)](https://youtu.be/saKNBM4UKpE)
+
+# Publicador del mensaje de tipo Pose en Unity en función de la posición del joystick del controlador derecho de las Oculus
+
+Para este reto he consultado sobre todo los siguientes enlaces:  
+- [Manual UnityEngine.XR](https://docs.unity3d.com/ScriptReference/XR.InputDevice.html)
+- [Managing Controller Input](https://sneakydaggergames.medium.com/vr-in-unity-managing-controller-input-and-hand-presence-part-1-controller-set-up-792682dd024d)
+- [How to get controller data](https://www.youtube.com/watch?v=Kh_94glqO-0&ab_channel=FistFullofShrimp)  
+He de decir que fue el último vídeo el que más ayuda me proporcionó ya que intenté directamente buscar el controlador por característica y al empezar a ejecutar no lo encontraba y fallaba.  
+También me fue de ayuda el siguiente [video](https://www.youtube.com/watch?v=O23-mcVhOeY&ab_channel=LuisCanary) para tener un editor, en mi caso Visual Studio 2022, que autocompletara y así hiciera más fácil la tarea de programar.  
+Finalmente la solución a la que llegué fue realizar 2 scripts, uno que encontrara el controlador derecho (InputRightController.cs) y otro que obtuviera los datos del joystick y publicara el mensaje que corresponda en cada situación (JoystickInteraction.cs).  
+
+### InputRightController.cs
+~~~
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR;
+
+public class InputRightController : MonoBehaviour
+{
+    public InputDevice right_controller_;
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (!right_controller_.isValid)
+        {
+            InitializeInputDevice(InputDeviceCharacteristics.Controller | InputDeviceCharacteristics.Right, ref right_controller_);
+        }
+    }
+
+    private void InitializeInputDevice(InputDeviceCharacteristics inputCharacteristics, ref InputDevice inputDevice)
+    {
+        List<InputDevice> devices = new List<InputDevice>();
+        // Call InputDevices to see if it can find any devices with characteristics we're looking for
+        InputDevices.GetDevicesWithCharacteristics(inputCharacteristics, devices);
+
+        // Our hands might not be active and so they will not be generated from the search
+        // Check if any devices are found 
+        if (devices.Count > 0)
+        {
+            inputDevice = devices[0];
+        }
+
+    }
+}
+~~~
+### JoystickInteraction.cs
+~~~
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR;
+using Unity.Robotics.ROSTCPConnector;
+using RosMessageTypes.Geometry;
+
+[RequireComponent(typeof(InputRightController))]
+public class JoystickInteraction : MonoBehaviour
+{
+    private InputRightController controller_;
+
+    ROSConnection ros;
+    private string topicName = "camera_position";
+
+    private void Start()
+    {
+        controller_ = GetComponent<InputRightController>();
+
+        // start the ROS connection
+        ros = ROSConnection.GetOrCreateInstance();
+        ros.RegisterPublisher<PoseMsg>(topicName);
+    }
+
+    void Update()
+    {
+        PoseMsg msg = new PoseMsg();
+
+        if (controller_.right_controller_.TryGetFeatureValue(CommonUsages.primary2DAxis, out Vector2 joystick_pose))
+        {
+            Debug.Log("Joystick Value: " + joystick_pose);
+            
+            // Joystick points forward
+            if (Math.Abs(joystick_pose.x) <= 0.15 && joystick_pose.y > 0) {
+                msg.position.x = -0.1;
+                msg.position.y = 0;
+                msg.position.z = 0;
+            }
+            // Joystick points back
+            else if (Math.Abs(joystick_pose.x) <= 0.15 && joystick_pose.y < 0) {
+                msg.position.x = 0.1;
+                msg.position.y = 0;
+                msg.position.z = 0;
+            }
+            // Joystick points to the right
+            else if (joystick_pose.x > 0 && Math.Abs(joystick_pose.y) <= 0.15) {
+                msg.position.x = 0;
+                msg.position.y = 0.1;
+                msg.position.z = 0;
+            }
+            // Joystick points to the left
+            else if (joystick_pose.x < 0 && Math.Abs(joystick_pose.y) <= 0.15) {
+                msg.position.x = 0;
+                msg.position.y = -0.1;
+                msg.position.z = 0;
+            }
+        
+            ros.Publish(topicName, msg);    
+        }
+    }
+}
+~~~
+
+Esto funcionaba como se esperaba salvo porque al cabo de unos pocos minutos el ordenador se saturaba y quedaba inutilizable, entonces pensé que sería por la carga computacional que le estaría llevando el correr mi aplicación de Unity + la máquina virtual con Gazebo. Mi solución en ese momento fue coger otro portátil que tenía en casa, instalarle todo lo necesario y volver a probar. Para ello tuve que aprender como conectar con otro ordenador ya que antes era todo en local. 
+
+Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
