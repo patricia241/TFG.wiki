@@ -245,6 +245,13 @@ El otro ordenador era un MacBook Pro de 2019 en el cual instalé VMWare Fusion y
 
 En la raíz del workspace se hace: `colcon build --symlink-install`
 Hay que editar el fichero .bashrc tal que quede algo así:  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/bashrc.png?raw=true)
 
+Se cambia el adaptador de red de la máquina virtual:  
+[AQUI GIF]  
 
+Se consulta la ip en la máquina virtual:  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/ip-address.png?raw=true)  
+
+Exportamos la variable de entorno IGN_IP con nuestra IP como valor (para más información sobre esta variable ver este 
 Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
