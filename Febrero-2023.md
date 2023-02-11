@@ -1,4 +1,4 @@
-# Visualizar la imagen de la cámara creada en Unity
+# Reto 6: Visualizar la imagen de la cámara creada en Unity
 
 Para ello hice un suscriptor al topic de la imagen y la muestro en un UI Diplay como RawImage. Esto lo hice con el siguiente script en C#, llamado CamScript.cs: 
 ~~~
@@ -37,7 +37,7 @@ public class CamScript : MonoBehaviour
 En el apartado Hierarchy me creo un UI/RawImage y un Create Empty donde añadiré el script anterior y dentro del apartado RawImage incluiré la RawImage creada.  
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/show_image_unity.png?raw=true)
 
-# Cambiar la posición de la cámara de Gazebo en función de lo publicado en un topic
+# Reto 7: Cambiar la posición de la cámara de Gazebo en función de lo publicado en un topic
 
 Para ello hice mi propio plugin al cual llamé **CameraPositionPlugin**, como era la primera vez que realizaba un plugin, en este caso un ModelPlugin me documenté y fijé de varios ejemplos, aquí dejo los enlaces:  
 - [Tello Robot (plugin)](https://github.com/TIERS/tello-ros2-gazebo/tree/master/tello_ros/tello_gazebo/src)  
@@ -117,7 +117,7 @@ En cuanto al funcionamiento del plugin es bastante simple de entender, es simple
 
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/prueba_funcionamiento_plugin.png?raw=true)](https://youtu.be/saKNBM4UKpE)
 
-# Publicador del mensaje de tipo Pose en Unity en función de la posición del joystick del controlador derecho de las Oculus
+# Reto 8: Publicador del mensaje de tipo Pose en Unity en función de la posición del joystick del controlador derecho de las Oculus
 
 Para este reto he consultado sobre todo los siguientes enlaces:  
 - [Manual UnityEngine.XR](https://docs.unity3d.com/ScriptReference/XR.InputDevice.html)
@@ -232,5 +232,13 @@ public class JoystickInteraction : MonoBehaviour
 ~~~
 
 Esto funcionaba como se esperaba salvo porque al cabo de unos pocos minutos el ordenador se saturaba y quedaba inutilizable, entonces pensé que sería por la carga computacional que le estaría llevando el correr mi aplicación de Unity + la máquina virtual con Gazebo. Mi solución en ese momento fue coger otro portátil que tenía en casa, instalarle todo lo necesario y volver a probar. Para ello tuve que aprender como conectar con otro ordenador ya que antes era todo en local. 
+
+## Conexión con ordenador externo
+
+El otro ordenador era un MacBook Pro de 2019 en el cual instalé VMWare Fusion y en ella un Ubuntu 20.04. El Ubuntu tenía todo lo requerido: 
+- [Ros2 Foxy](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html)
+- El paquete ros-foxy-gazebo-ros-pkgs
+- Un workspace con su /src dentro del cual estarían:
+  - [ROS-TCP-Endpoint: rama main-ros2](https://github.com/Unity-Technologies/ROS-TCP-Endpoint)
 
 Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
