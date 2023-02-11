@@ -243,4 +243,8 @@ El otro ordenador era un MacBook Pro de 2019 en el cual instalé VMWare Fusion y
   - [Robotics-demo y Robotics-msgs](https://github.com/Unity-Technologies/Unity-Robotics-Hub/tree/main/tutorials/ros_unity_integration/ros2_packages) [Para bajarlos copiar la url de cada uno y bajarlos con [DownGit](https://yehonal.github.io/DownGit/#/home)].  En realidad estos paquetes no son necesarios como tal para el funcionamiento del proyecto, es solo para tener los ejemplos de ROS en Unity.
   - Este repositorio
 
+En la raíz del workspace se hace: `colcon build --symlink-install`
+Hay que editar el fichero .bashrc tal que quede algo así:  
+
+
 Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
