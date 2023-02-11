@@ -253,5 +253,6 @@ Se cambia el adaptador de red de la máquina virtual:
 Se consulta la ip en la máquina virtual:  
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/ip-address.png?raw=true)  
 
-Exportamos la variable de entorno IGN_IP con nuestra IP como valor (para más información sobre esta variable ver este 
+Exportamos la variable de entorno IGN_IP con nuestra IP como valor (para más información sobre esta variable ver este [enlace](https://gazebosim.org/api/transport/9.0/envvars.html).  
+
 Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
