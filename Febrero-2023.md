@@ -123,6 +123,7 @@ Para este reto he consultado sobre todo los siguientes enlaces:
 - [Manual UnityEngine.XR](https://docs.unity3d.com/ScriptReference/XR.InputDevice.html)
 - [Managing Controller Input](https://sneakydaggergames.medium.com/vr-in-unity-managing-controller-input-and-hand-presence-part-1-controller-set-up-792682dd024d)
 - [How to get controller data](https://www.youtube.com/watch?v=Kh_94glqO-0&ab_channel=FistFullofShrimp)  
+
 He de decir que fue el último vídeo el que más ayuda me proporcionó ya que intenté directamente buscar el controlador por característica y al empezar a ejecutar no lo encontraba y fallaba.  
 También me fue de ayuda el siguiente [video](https://www.youtube.com/watch?v=O23-mcVhOeY&ab_channel=LuisCanary) para tener un editor, en mi caso Visual Studio 2022, que autocompletara y así hiciera más fácil la tarea de programar.  
 Finalmente la solución a la que llegué fue realizar 2 scripts, uno que encontrara el controlador derecho (InputRightController.cs) y otro que obtuviera los datos del joystick y publicara el mensaje que corresponda en cada situación (JoystickInteraction.cs).  
