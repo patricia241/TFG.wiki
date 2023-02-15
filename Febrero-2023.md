@@ -263,4 +263,8 @@ En el ordenador con Unity simplemente tenemos que cambiar la IP a la que nos que
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/unity_setup.png?raw=true)
 
-Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. La solución fue cambiar el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia.
+Al final, en este test también pasaba lo mismo que en local, el ordenador que estaba recibiendo los mensajes de Pose acababa inutilizable. Pensé que sería porque no estaba controlando la frecuencia a la que estos se mandaban y por ello el ordenador receptor acababa inutilizable. Cambié el script **JoystickInteraction.cs** para que los mensajes se mandaran con cierta frecuencia, el resultado siguió siendo el mismo.
+
+## Nuevo ROS2 para Unity
+Estuve investigando nuevos proyectos para tener ROS2 en Unity ya que el problema anterior se debía a un leak mío en el código del suscriptor de la imagen aparte de la gran cantidad de memoria que usaba el propio **ros2_tcp_connector**. Encontré el siguiente proyecto [RobotecAI/ros2_for_unity](https://github.com/RobotecAI/ros2-for-unity), un proyecto mucho más actualizado que permite realizar esto en ROS2 Humble, Ubuntu 22.04 y que promete mayor rendimiento.  
+Creé un nuevo proyecto 3D en Unity y seguí los pasos de instalación del proyecto **ros2_for_unity**. Cambié mis scripts para usar la nueva API de ROS2 para Unity y arreglé mis leaks de memoria.  
