@@ -268,3 +268,15 @@ Al final, en este test también pasaba lo mismo que en local, el ordenador que e
 ## Nuevo ROS2 para Unity
 Estuve investigando nuevos proyectos para tener ROS2 en Unity ya que el problema anterior se debía a un leak mío en el código del suscriptor de la imagen aparte de la gran cantidad de memoria que usaba el propio **ros2_tcp_connector**. Encontré el siguiente proyecto [RobotecAI/ros2_for_unity](https://github.com/RobotecAI/ros2-for-unity), un proyecto mucho más actualizado que permite realizar esto en ROS2 Humble, Ubuntu 22.04 y que promete mayor rendimiento.  
 Creé un nuevo proyecto 3D en Unity y seguí los pasos de instalación del proyecto **ros2_for_unity**. Cambié mis scripts para usar la nueva API de ROS2 para Unity y arreglé mis leaks de memoria.  
+Como este nuevo método de comunicación está soportado ROS2 Humble no tenía sentido seguir usando foxy ni Ubuntu 20.04, así que para que todo el proyecto esté actualizado lo he portado todo a estos sistemas. Por tanto es necesario:  
+- Ros2 Humble en máquina virtual con Gazebo y Ubuntu 22.04 como sistema operativo.
+- Ros2 Humble en Windows 10
+- Unity 2021.3.16f1 en Windows 10 
+- ros2-for-unity compilado para Ros2 Humble en Windows 10
+
+# Desarrollo de interfaz Unity más inmersiva
+
+Tras mucha investigación conseguí ver la imagen del Canvas en las Oculus sin ver la escena de Unity pero causaba mareos, el cómo conseguí esto fue con el Asset Oculus Integration y añadiendo un objeto OVRCameraRig, haciendo dos canvas y mostrando la misma imagen en ambos, luego asigné a cada canvas la cámara correspondiente (ojo izquierdo y ojo derecho).  
+Para evitar el mareo decidí mostrar un PointCloud en Unity. Para ello, tuve que investigar que plugin usar en mi modelo de Gazebo para publicar un PointCloud, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
+`discarding message because the queue is full`  
+Gracias a esta respuesta de [StackOverflow](https://stackoverflow.com/questions/73487727/no-map-received-slam-toolbox) conseguí saber a qué se debía.  
