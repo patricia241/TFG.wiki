@@ -5,3 +5,6 @@
 - [https://www.youtube.com/watch?v=pdMxLxolQuo&ab_channel=hrithikverma](https://www.youtube.com/watch?v=pdMxLxolQuo&ab_channel=hrithikverma)
 - [https://www.youtube.com/watch?v=sSD798Ov2oY&ab_channel=GameDevBill](https://www.youtube.com/watch?v=sSD798Ov2oY&ab_channel=GameDevBill)
 - [https://www.youtube.com/watch?v=ah8dxotubtI&ab_channel=IAmCyrus](https://www.youtube.com/watch?v=ah8dxotubtI&ab_channel=IAmCyrus)
+- [https://automaticaddison.com/useful-world-files-for-gazebo-and-ros-2-simulations/](https://automaticaddison.com/useful-world-files-for-gazebo-and-ros-2-simulations/)
+- [https://www.theconstructsim.com/create-a-ros-sensor-plugin-for-gazebo/](https://www.theconstructsim.com/create-a-ros-sensor-plugin-for-gazebo/)
+- [https://answers.ros.org/question/10957/gazebo-tutorials-for-creating-a-plugin/](https://answers.ros.org/question/10957/gazebo-tutorials-for-creating-a-plugin/)
