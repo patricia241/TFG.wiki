@@ -274,7 +274,7 @@ Como este nuevo método de comunicación está soportado ROS2 Humble no tenía s
 - Unity 2021.3.16f1 en Windows 10 
 - ros2-for-unity compilado para Ros2 Humble en Windows 10
 
-# Desarrollo de interfaz Unity más inmersiva
+# Reto 9: Desarrollo de interfaz Unity más inmersiva
 
 Tras mucha investigación conseguí ver la imagen del Canvas en las Oculus sin ver la escena de Unity pero causaba mareos, el cómo conseguí esto fue con el Asset Oculus Integration y añadiendo un objeto OVRCameraRig, haciendo dos canvas y mostrando la misma imagen en ambos, luego asigné a cada canvas la cámara correspondiente (ojo izquierdo y ojo derecho).  
 Para evitar el mareo decidí mostrar un PointCloud en Unity. Para ello, tuve que investigar que plugin usar en mi modelo de Gazebo para publicar un PointCloud, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
