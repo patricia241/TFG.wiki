@@ -294,4 +294,5 @@ El cómo lo visualizo en Unity es creando una malla o Mesh y rellenándolo con l
 - El tipo Color acepta colores RGB que van de 0 a 1. Los colores del mensaje van de 0 a 255. La solución es dividir entre 255 cada canal de color y tener mucho cuidado con los tipos (asegurarse de que el resultado es un float).  
 - El PointCloud salía invertido en X en Unity. La solución es multiplicar por -1 las componentes X antes de guardarlo en el array de posiciones.
  
-[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/prueba_funcionamiento_plugin.png?raw=true)](https://youtu.be/2wA4Wl_aWys)
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/pcl-unity.png?raw=true)](https://youtu.be/2wA4Wl_aWys)  
+En este vídeo se muestra el avance hasta este momento y cómo ya se ha portado todo a ros2-for-unity, ros2 Humble y Ubuntu 22.04.
