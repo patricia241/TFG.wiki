@@ -280,7 +280,7 @@ Tras mucha investigación conseguí ver la imagen del Canvas en las Oculus sin v
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/VR_display.png?raw=true)  
 Esta imagen muestra el proceso que se sigue para renderizar una imagen en las Oculus.  
 
-Para ello, tuve que investigar que plugin usar en mi modelo de Gazebo para publicar un PointCloud, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
+Para cambiar de publicar una imagen a un PointCloud2, tuve que investigar que plugin usar en mi modelo de Gazebo, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
 `discarding message because the queue is full`  
 Gracias a esta respuesta de [StackOverflow](https://stackoverflow.com/questions/73487727/no-map-received-slam-toolbox) conseguí saber a qué se debía. 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/camera_model.gif?raw=true) 
