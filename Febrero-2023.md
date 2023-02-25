@@ -276,8 +276,11 @@ Como este nuevo método de comunicación está soportado ROS2 Humble no tenía s
 
 # Reto 9: Desarrollo de interfaz Unity más inmersiva
 
-Tras mucha investigación conseguí ver la imagen del Canvas en las Oculus sin ver la escena de Unity pero causaba mareos, el cómo conseguí esto fue con el Asset Oculus Integration y añadiendo un objeto OVRCameraRig, haciendo dos canvas y mostrando la misma imagen en ambos, luego asigné a cada canvas la cámara correspondiente (ojo izquierdo y ojo derecho).  
-Para evitar el mareo decidí mostrar un PointCloud en Unity. Para ello, tuve que investigar que plugin usar en mi modelo de Gazebo para publicar un PointCloud, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
+Tras mucha investigación conseguí ver la imagen del Canvas en las Oculus sin ver la escena de Unity pero causaba mareos, el cómo conseguí esto fue con el Asset Oculus Integration y añadiendo un objeto OVRCameraRig, haciendo dos canvas y mostrando la misma imagen en ambos, luego asigné a cada canvas la cámara correspondiente (ojo izquierdo y ojo derecho). Para evitar el mareo decidí mostrar un PointCloud en Unity, ya que a pesar de intentar entender el funcionamiento de los plugins que permiten renderizar una imagen en las Oculus no llegué a tener una aproximación mejor.  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/VR_display.png?raw=true)  
+Esta imagen muestra el proceso que se sigue para renderizar una imagen en las Oculus.  
+
+Para ello, tuve que investigar que plugin usar en mi modelo de Gazebo para publicar un PointCloud, además para que se pudiera ver en rviz2 tuve que añadir que se publicasen los frames de base_link y odom, ya que al no tener las transformadas rviz tiraba los mensajes, el mensaje era el siguiente:   
 `discarding message because the queue is full`  
 Gracias a esta respuesta de [StackOverflow](https://stackoverflow.com/questions/73487727/no-map-received-slam-toolbox) conseguí saber a qué se debía. 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/camera_model.gif?raw=true) 
