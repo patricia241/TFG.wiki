@@ -313,4 +313,7 @@ Finalmente, el resultado fue que las rotaciones eran extrínsecas. Tras este exp
 - C = (0, 0, 1)
 
 O también llamada base canónica. A cada uno de estos puntos le he aplicado la matriz de rotación extrínseca (Rot = Rot_z * Rot_y * Rot_x) y lo he trasladado a las coordenadas actuales de la cámara, o lo que es lo mismo, el origen del sistema de referencias de mi objeto. Con esto, obtengo los 3 extremos de mi sistema de referencias local y ya puedo construir mi matriz de cambio de base.  
+
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/video_sistema_ref.png?raw=true)](https://youtu.be/zQ0mQvm4HnQ)  
+
 El siguiente paso será simplemente multiplicar el punto que obtengo del mensaje por la matriz calculada.
