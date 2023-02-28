@@ -299,3 +299,18 @@ El cómo lo visualizo en Unity es creando una malla o Mesh y rellenándolo con l
  
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/pcl-unity.png?raw=true)](https://youtu.be/2wA4Wl_aWys)  
 En este vídeo se muestra el avance hasta este momento y cómo ya se ha portado todo a ros2-for-unity, ros2 Humble y Ubuntu 22.04.
+
+# Reto 10: Mejorar Camera Plugin para que se mueva en sus ejes
+
+Este reto consiste en que si por el topic **/camera_position** le llega (1, 0, 0) avance 1 metro en el eje x de la cámara, sin tener por qué estar la misma con la misma orientación de los ejes del mundo o lo que es lo mismo Quaternion(0, 0, 0, 1). Para ello, a todos se nos viene a la mente hacer un cambio de base, ya que la posición que le mandamos es en coordenadas locales a la cámara y para poder setearlo hay que pasarlo a coordenadas del mundo (globales).  
+He comenzado experimentando con Gazebo mandándole a través del topic diferentes orientaciones, para comprobar si esas rotaciones que hace Gazebo son intrínsecas o extrínsecas.  
+
+[EXPLICAR AMBOS TIPOS DE ROTACIÓN]  
+
+Finalmente, el resultado fue que las rotaciones eran extrínsecas. Tras este experimento tocaba sacar la matriz de cambio de base, para ello me he basado en la explicación de esta [url](https://www.geogebra.org/m/z5d7n5n4#material/sc58va4n). Cómo se puede ver en esta página la matriz de cambio de base coincide con las coordenadas locales de los extremos de los vectores que definen el sistema de coordenadas (de la cámara en mi caso).  Para obtener los extremos de cada vector que definirá el sistema de referencias he tomado 3 puntos: 
+- A = (1, 0, 0)
+- B = (0, 1, 0)
+- C = (0, 0, 1)
+
+O también llamada base canónica. A cada uno de estos puntos le he aplicado la matriz de rotación extrínseca (Rot = Rot_z * Rot_y * Rot_x) y lo he trasladado a las coordenadas actuales de la cámara, o lo que es lo mismo, el origen del sistema de referencias de mi objeto. Con esto, obtengo los 3 extremos de mi sistema de referencias local y ya puedo construir mi matriz de cambio de base.  
+El siguiente paso será simplemente multiplicar el punto que obtengo del mensaje por la matriz calculada.
