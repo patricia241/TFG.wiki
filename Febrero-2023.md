@@ -316,4 +316,6 @@ O también llamada base canónica. A cada uno de estos puntos le he aplicado la 
 
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/video_sistema_ref.png?raw=true)](https://youtu.be/zQ0mQvm4HnQ)  
 
+Por si sirve de ayuda he dejado el la carpeta /GeogebraFiles el archivo de Geogebra que se ve en el vídeo.
+
 El siguiente paso será simplemente multiplicar el punto que obtengo del mensaje por la matriz calculada.
