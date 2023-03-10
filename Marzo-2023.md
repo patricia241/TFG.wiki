@@ -9,4 +9,6 @@ Los cambios principales en mi escena de Unity se pueden ver en las siguientes im
 En la siguiente imagen muestro cómo relleno el mensaje ROS que recibirá el plugin de Gazebo:  
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/fill_headset_pose_msg.png?raw=true)  
 
-Se puede ver cómo accedo a la posición del Game Object en el que está este script con ´transform.transform.position´. Alguien podría preguntarse por qué a la x del mensaje no le seteo la x de Unity, ni a la y ni a la z, pues es tan sencillo cómo que los sistemas de referencias son diferentes.
+Se puede ver cómo accedo a la posición del Game Object en el que está este script con ´transform.transform.position´. Alguien podría preguntarse por qué a la x del mensaje no le seteo la x de Unity, ni a la y ni a la z, pues es tan sencillo cómo que los sistemas de referencias son diferentes.  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/sr_unity_gazebo.png?raw=true)
