@@ -4,4 +4,9 @@ Esto pensé que iba a ser tan fácil como tomar la característica devicePositio
 Tras una semana de investigación he decidido añadir un nuevo objeto a la escena llamado XROrigin, esto se añade pulsando botón derecho del ratón en Hierarchy, XR->XROrigin. Este objeto añade una cámara la cuál toma como referencia, para evitar que la cámara Unity se mueva con el headset desactivo Tracked Pose Driver. Este objeto se usa para convertir las coordenadas que nos da el dispositivo a coordenadas de Unity, para saber más sobre este objeto leer esta [url](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.1/manual/features/device-tracking.html). Ahora ya tengo un sistema de referencias del cuál guiarme, la forma más sencilla de mandar a mi cámara de Gazebo las coordenada correctas es añadiendo el script Tracked Pose Driver al objeto donde tengo mi script de HeadsetPublisher y desde mi script obtener la coordenada actual mi objeto.  
 Los cambios principales en mi escena de Unity se pueden ver en las siguientes imagenes:
 ![XROrigin sin trackeo](https://github.com/patricia241/TFG/blob/main/wiki_images/xrorigin_scene1.png?raw=true)  
-![HeadsetPub con trackeo](https://github.com/patricia241/TFG/blob/main/wiki_images/xrorigin_scene2.png?raw=true)
+![HeadsetPub con trackeo](https://github.com/patricia241/TFG/blob/main/wiki_images/xrorigin_scene2.png?raw=true)  
+
+En la siguiente imagen muestro cómo relleno el mensaje ROS que recibirá el plugin de Gazebo:  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/fill_headset_pose_msg.png?raw=true)  
+
+Se puede ver cómo accedo a la posición del Game Object en el que está este script con ´transform.transform.position´. Alguien podría preguntarse por qué a la x del mensaje no le seteo la x de Unity, ni a la y ni a la z, pues es tan sencillo cómo que los sistemas de referencias son diferentes.
