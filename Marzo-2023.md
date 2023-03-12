@@ -14,3 +14,7 @@ Se puede ver cómo accedo a la posición del Game Object en el que está este sc
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/sr_unity_gazebo.png?raw=true)  
 
 Las orientaciones las cojo directamente del headset por lo que los cambios de ejes y sentidos los he puesto según he ido probando.
+
+# Reto 12: Hacer un menu para seleccionar entre el modo inmersivo en Gazebo y el de teleoperación
+
+El modo inmersivo en Gazebo sigue en desarrollo de mejora pero por el momento para aprender más sobre Unity y el desarrollo de videojuegos me he propuesto el reto de hacer un menu en el que se pueda seleccionar entre el modo inmersivo (escena 1) y el futuro escenario de teleoperación (escena 2). El escenario menu contará de un panel con dos posibles botones que nos llevarán a un escenario u otro. Para aprender más sobre este mundo, pretendo hacer un modelo de un robot en blender con animación para introducirlo en mi menú y que salude.
