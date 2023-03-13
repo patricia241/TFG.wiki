@@ -22,6 +22,11 @@ Para la primera aproximación lo que he hecho es crear dos escenas más (MainMen
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/new_scene.png?raw=true)
 
+Para cambiar el fondo de la escena:
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/change_backgorund_scene1.png?raw=true)  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/change_backgorund_scene2.png?raw=true)  
+
 Dentro de la nueva escena **MainMenu** añado varios objetos con Hierarchy y botón derecho: XR->XROrigin(Action Based), XR->UICanvas. Dentro de XROrigin añado dos Ray Interactor (derecho e izquierdo). Dentro del objeto UICanvas incluyo un Panel, texto y dos botones. 
 
 [Vídeo]  
