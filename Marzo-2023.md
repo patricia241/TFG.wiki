@@ -29,7 +29,7 @@ Para cambiar el fondo de la escena:
 
 Dentro de la nueva escena **MainMenu** añado varios objetos con Hierarchy y botón derecho: XR->XROrigin(Action Based), XR->UICanvas. Dentro de XROrigin añado dos Ray Interactor (derecho e izquierdo). Dentro del objeto UICanvas incluyo un Panel, texto y dos botones. 
 
-[Vídeo]  
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/tutorial_menu.png?raw=true)](https://youtu.be/25Z-_zo5AeE) 
 
 El resultado ha sido:
 
