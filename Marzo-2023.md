@@ -33,4 +33,11 @@ Dentro de la nueva escena **MainMenu** añado varios objetos con Hierarchy y bot
 
 El resultado ha sido:
 
-[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/menu1_demo_video.png?raw=true)](https://youtu.be/yTC2L08b254)
+[![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/menu1_demo_video.png?raw=true)](https://youtu.be/yTC2L08b254)  
+
+Para comenzar a personalizar el menu he cambiado el fondo de la escena, para ello he creado una carpeta Material en Assets (botón derecho -> Create -> Folder) y dentro he creado un nuevo material (botón derecho -> Create -> Material), el shader usado para este material es Unlit/Texture y en el apartado Texture suelto mi imagen.
+
+[Foto Textura]
+
+Para establecer el nuevo fondo Window -> Rendering -> Lightning -> Environment y soltar el material en Skybox Material.  
+Posteriormente, he hecho un suelo. En la ventana Hierarchy, botón derecho -> 3D Object -> Plane, lo escalo con la herramienta correspondiente. Luego, creo un nuevo material siguiendo los pasos anteriores con el shader UniversalRenderPipeline/Lit y seteo el color negro. Este shader no viene, hay que instalar en Window -> Package Manager el paquete Universal RP, esto ha sido necesario para hacer el efecto de luces neon que explicaré más adelante.
