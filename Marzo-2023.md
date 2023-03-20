@@ -118,4 +118,28 @@ Por tanto, añado como componente a cada cubo este script y seteo intensidad 10,
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/add_change_intensity_script2cubes.png?raw=true)  
 
-![](https://github.com/patricia241/TFG/blob/main/wiki_images/eventrigger_setting.png?raw=true)
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/eventrigger_setting.png?raw=true)  
+
+### Añadiendo logos 3D identificadores de cada modo  
+
+He creado en Fusion360 dos modelos 3D que representan el modo inmersivo (Logo de Gazebo con unas gafas VR dentro) y el modo de teleoperación (Joystick). Los he exprtado en formato **.fbx** que es el aceptado por Unity, los arrastro a la carpeta Assets de Unity y tan solo con arrastrarlo al mundo o a la ventana Hierarchy ya soy capaz de ver mi modelo. Lo oriento debidamente y hago un nuevo script para que roten.  
+
+| RotateObject.cs |
+|-----------------|
+~~~
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RotateObject : MonoBehaviour
+{
+    // Update is called once per frame
+    void Update()
+    {
+        transform.Rotate(new Vector3(0f, 30f, 0f) * Time.deltaTime, Space.World); 
+    }
+}
+
+~~~
+
+Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo al que se le añade como componente, multiplico por Time.deltaTime para que la velocidad de giro sea la misma ya se ejecute en un ordenador u otro.  
