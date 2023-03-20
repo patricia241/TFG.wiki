@@ -73,5 +73,46 @@ El emission map usado lo creé en Paint:
 
 ![Emission map](https://github.com/patricia241/TFG/blob/main/wiki_images/neon_redondeado.png?raw=true)
 
-Esta imagen se puede encontrar en este repo en la carpeta wiki_images, con nombre **neon_redondeado**.
+Esta imagen se puede encontrar en este repo en la carpeta wiki_images, con nombre **neon_redondeado**.  
+
+### Subir la intensidad de la luz neon del cubo que envuelve el botón señalado  
+
+Para este paso creé un nuevo script "ChangeIntensity.cs":  
+~~~
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class ChangeIntensity : MonoBehaviour
+{
+    public float newEmissionIntensity;
+    private Material myMaterial;
+    private Color initColor;
+
+    void Start()
+    {
+        myMaterial = GetComponent<Renderer>().material;
+        initColor = myMaterial.GetColor("_EmissionColor");
+    }
+
+    public void ChangeEmissionIntensity()
+    {
+        Color finalColor = initColor * Mathf.LinearToGammaSpace(newEmissionIntensity);
+        myMaterial.SetColor("_EmissionColor", finalColor);
+
+        Debug.Log("Cambiando Intensidad a " + finalColor);
+    }
+
+    public void ResetEmissionIntensity()
+    {
+        myMaterial.SetColor("_EmissionColor", initColor);
+        Debug.Log("Reseteando Intensidad a " + initColor);
+    }
+}
+~~~
+
+Este script toma el material del GameObject al que se añade como componente y se guarda el color inicial de emission en la función start que tan solo se ejcuta una vez. Luego, contiene dos funciones:
+- ChangeEmissionIntensity() se encarga de aumentar la intensidad del emission color en función del parámetro newEmissionIntensity seteado por el desarrollador.  
+- ResetEmissionIntensity() toma el valor inicial de emission color y lo setea. Esto permitirá que cuando el rayo esté sobre el botón se aumente la intensidad y cuando deje de estarlo vuelva a setear su intensidad inicial.  
+
+Por tanto, añado como componente a cada cubo este script y seteo intensidad 10, ya que de primeras en el material ya tenía intensidad 9.1. Luego, añadiré el componente EventTrigger a cada botón para llamar a una función u otra de un cubo u otro en función de si estoy sobre el botón o no.
 
