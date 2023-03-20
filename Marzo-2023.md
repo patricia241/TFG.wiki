@@ -145,4 +145,5 @@ Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo 
 
 ## Resultado Final del Menu  
 
->[!VIDEO](https://youtube.com/shorts/3Di61FkB730?feature=share)  
+[![!VIDEO](https://github.com/patricia241/TFG/blob/main/wiki_images/video_final_menu.png?raw=true)](https://youtube.com/shorts/3Di61FkB730?feature=share) 
+
