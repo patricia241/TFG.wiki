@@ -53,7 +53,13 @@ El siguiente paso:
 ![](https://github.com/patricia241/TFG/blob/8d837459ffea19f3b76f9a535fefcee9f36b7ef3/wiki_images/creating_new_typografy.png)  
 Ahora, vemos que han aparecido tipográfias de Text Mesh Pro (en azul). Si no aparece la opción, puede que no tenga instalado Text Mesh Pro.  
 
-Los botones son trasparentes (alpha = 0). Así tengo configurado los botones:  
+Los botones son trasparentes (alpha = 0). Así tengo configurado el texto de los botones:  
   
 ![](https://github.com/patricia241/TFG/blob/26ca2cb9bc95f3bf4147862546fb59272b1a262b/wiki_images/button_text_settings.png)  
+
+En cuanto al neón, está compuesto por 2 cubos de muy poco grosor y los he metido dentro del canvas. Para hacer el efecto neón me he descargado "URP" desde el gestor de paquetes de Unity.  
+
+Ahora necesitamos cambiar la forma en la que se renderiza la escena para poder hacer que un material emita luz.  
+![](https://github.com/patricia241/TFG/blob/058fb7ca78076dc8f604cd6a2bcd8c7e638057ca/wiki_images/global_volume.png)  
+Para cambiar la intensidad de dicha luz, hay que añadir un componente "Bloom" al objeto de Global Volume.  
 
