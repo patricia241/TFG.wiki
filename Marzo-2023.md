@@ -61,5 +61,15 @@ En cuanto al neón, está compuesto por 2 cubos de muy poco grosor y los he meti
 
 Ahora necesitamos cambiar la forma en la que se renderiza la escena para poder hacer que un material emita luz.  
 ![](https://github.com/patricia241/TFG/blob/058fb7ca78076dc8f604cd6a2bcd8c7e638057ca/wiki_images/global_volume.png)  
-Para cambiar la intensidad de dicha luz, hay que añadir un componente "Bloom" al objeto de Global Volume.  
+Para cambiar la intensidad de dicha luz, hay que añadir un componente "Bloom" al objeto de Global Volume. Para hacer este efecto me he basado en estos dos tutoriales de youtube:
+- [Make 3D Glow/Neon Effect](https://www.youtube.com/watch?v=V9wUDi-FmaA&ab_channel=AnupPrasad)
+- [Cómo hacer luces neon en Unity 3D](https://www.youtube.com/watch?v=VowZTlXh2tM&ab_channel=Rhomita)
+
+Como bien explican en los tutoriales, el siguiente paso fue crear un nuevo material con Shader Universal Render Pipeline/Lit y activar la emission, además para que solo emitan luz neon los bordes del cubo y no todo él añado una imagen en blanco y negro como mapa de emission, la parte blanca es la que tomará el color neon, con este mapa se pueden conseguir diferentes efectos, en mi caso elegí bordes redondeados.  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/neon_material.png?raw=true)
+
+El emission map usado lo creé en Paint:
+
+![Emission map](https://github.com/patricia241/TFG/blob/main/wiki_images/neon_redondeado.png?raw=true)
 
