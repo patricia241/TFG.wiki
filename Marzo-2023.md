@@ -158,7 +158,7 @@ Las mallas en Unity se componen principalmente de vertices, triangles/indices y 
 * triangles: son los indices que le van a indicar los vertices que tiene que unir y el orden. En el caso de las mallas de triángulos la unión se debe hacer en sentido horario.  
 * colors: es un array de tipo **Color** que indica el color de cada vertice.  
 
-[FOTO EXPLICATIVA]  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle-mesh-explain.gif?raw=true)
 
 También es importante tener conocimiento de los componentes necesarios para visualizar una malla/Mesh en Unity:  
 * Mesh Filter: toma un Mesh como parámetro, guarda la forma (form) de cómo se va a mostrar en la escena.
