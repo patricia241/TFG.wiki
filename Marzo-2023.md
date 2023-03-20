@@ -116,3 +116,6 @@ Este script toma el material del GameObject al que se añade como componente y s
 
 Por tanto, añado como componente a cada cubo este script y seteo intensidad 10, ya que de primeras en el material ya tenía intensidad 9.1. Luego, añadiré el componente EventTrigger a cada botón para llamar a una función u otra de un cubo u otro en función de si estoy sobre el botón o no.
 
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/add_change_intensity_script2cubes.png?raw=true)  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/eventrigger_setting.png?raw=true)
