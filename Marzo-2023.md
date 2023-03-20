@@ -147,3 +147,9 @@ Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo 
 
 [![!VIDEO](https://github.com/patricia241/TFG/blob/main/wiki_images/video_final_menu.png?raw=true)](https://youtube.com/shorts/3Di61FkB730?feature=share) 
 
+# Reto 12: Mejorar el modo inmersivo  
+
+Para mejorar este modo he decidido intentar cambiar la malla de puntos, detrás de la cuál se puede ver el mundo y baja bastante la sensación de inmersividad, además me gustaría optimizar la nube de puntos que envío por ROS2 para que no tenga tanto lag y las actualizaciones al moverme sean en tiempo real.  
+
+## Pasar de Point Mesh a Triangle Mesh en Unity  
+
