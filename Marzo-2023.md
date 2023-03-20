@@ -38,7 +38,7 @@ El resultado ha sido:
 ## Mejorando el apartado visual del menú
 Para comenzar a personalizar el menú he cambiado el fondo de la escena, para ello he creado una carpeta Material en Assets (botón derecho -> Create -> Folder) y dentro he creado un nuevo material (botón derecho -> Create -> Material), el shader usado para este material es Unlit/Texture y en el apartado Texture suelto mi imagen.
 
-[Foto Textura]
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/set_backgroud_material.png?raw=true)
 
 Este fondo ha sido generado en base a un prompt por una IA y no tiene copyright.
 
