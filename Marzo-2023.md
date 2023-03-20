@@ -124,8 +124,7 @@ Por tanto, añado como componente a cada cubo este script y seteo intensidad 10,
 
 He creado en Fusion360 dos modelos 3D que representan el modo inmersivo (Logo de Gazebo con unas gafas VR dentro) y el modo de teleoperación (Joystick). Los he exprtado en formato **.fbx** que es el aceptado por Unity, los arrastro a la carpeta Assets de Unity y tan solo con arrastrarlo al mundo o a la ventana Hierarchy ya soy capaz de ver mi modelo. Lo oriento debidamente y hago un nuevo script para que roten.  
 
-| RotateObject.cs |
-|-----------------|
+**RotateObject.cs**
 ~~~
 using System.Collections;
 using System.Collections.Generic;
@@ -142,4 +141,8 @@ public class RotateObject : MonoBehaviour
 
 ~~~
 
-Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo al que se le añade como componente, multiplico por Time.deltaTime para que la velocidad de giro sea la misma ya se ejecute en un ordenador u otro.  
+Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo al que se le añade como componente, multiplico por Time.deltaTime para que la velocidad de giro sea la misma ya se ejecute en un ordenador u otro. Por tanto, añado este script como componente a ambos objetos 3D.  
+
+## Resultado Final del Menu  
+
+>[!VIDEO](https://youtube.com/shorts/3Di61FkB730?feature=share)  
