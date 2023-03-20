@@ -35,9 +35,25 @@ El resultado ha sido:
 
 [![Watch the video](https://github.com/patricia241/TFG/blob/main/wiki_images/menu1_demo_video.png?raw=true)](https://youtu.be/yTC2L08b254)  
 
-Para comenzar a personalizar el menu he cambiado el fondo de la escena, para ello he creado una carpeta Material en Assets (botón derecho -> Create -> Folder) y dentro he creado un nuevo material (botón derecho -> Create -> Material), el shader usado para este material es Unlit/Texture y en el apartado Texture suelto mi imagen.
+## Mejorando el apartado visual del menú
+Para comenzar a personalizar el menú he cambiado el fondo de la escena, para ello he creado una carpeta Material en Assets (botón derecho -> Create -> Folder) y dentro he creado un nuevo material (botón derecho -> Create -> Material), el shader usado para este material es Unlit/Texture y en el apartado Texture suelto mi imagen.
 
 [Foto Textura]
 
+Este fondo ha sido generado en base a un prompt por una IA y no tiene copyright.
+
 Para establecer el nuevo fondo Window -> Rendering -> Lightning -> Environment y soltar el material en Skybox Material.  
-Posteriormente, he hecho un suelo. En la ventana Hierarchy, botón derecho -> 3D Object -> Plane, lo escalo con la herramienta correspondiente. Luego, creo un nuevo material siguiendo los pasos anteriores con el shader UniversalRenderPipeline/Lit y seteo el color negro. Este shader no viene, hay que instalar en Window -> Package Manager el paquete Universal RP, esto ha sido necesario para hacer el efecto de luces neon que explicaré más adelante.
+Posteriormente, he hecho un suelo. En la ventana Hierarchy, botón derecho -> 3D Object -> Plane, lo escalo con la herramienta correspondiente. Luego, creo un nuevo material siguiendo los pasos anteriores con el shader UniversalRenderPipeline/Lit y seteo el color negro. Este shader no viene, hay que instalar en Window -> Package Manager el paquete Universal RP, esto ha sido necesario para hacer el efecto de luces neon que explicaré más adelante.  
+
+Los botones ahora tienen un tipo de letra diferente, más acorde con el concepto futurista que se desea trasmitir. Están rodeados por un neón para resaltar la opción seleccionada, que se ilumina más al apuntarla.  
+¿Cómo lo hice?  
+Me descargué dos tipografías diferentes de esta [web](https://www.dafont.com/es/). Arrastro el fichero descargado (.otf) en una nueva carpeta llamada "Fonts" dentro de Assets. Una vez que tenemos esto, pulsamos botón derecho en la tipografía que acabamos de arrastrar. 
+
+El siguiente paso:  
+![](https://github.com/patricia241/TFG/blob/8d837459ffea19f3b76f9a535fefcee9f36b7ef3/wiki_images/creating_new_typografy.png)  
+Ahora, vemos que han aparecido tipográfias de Text Mesh Pro (en azul). Si no aparece la opción, puede que no tenga instalado Text Mesh Pro.  
+
+Los botones son trasparentes (alpha = 0). Así tengo configurado los botones:  
+  
+![](https://github.com/patricia241/TFG/blob/26ca2cb9bc95f3bf4147862546fb59272b1a262b/wiki_images/button_text_settings.png)  
+
