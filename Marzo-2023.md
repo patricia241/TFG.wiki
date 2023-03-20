@@ -73,3 +73,5 @@ El emission map usado lo creé en Paint:
 
 ![Emission map](https://github.com/patricia241/TFG/blob/main/wiki_images/neon_redondeado.png?raw=true)
 
+Esta imagen se puede encontrar en este repo en la carpeta wiki_images, con nombre **neon_redondeado**.
+
