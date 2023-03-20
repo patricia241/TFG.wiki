@@ -153,3 +153,10 @@ Para mejorar este modo he decidido intentar cambiar la malla de puntos, detrás 
 
 ## Pasar de Point Mesh a Triangle Mesh en Unity  
 
+Las mallas en Unity se componen principalmente de vertices, triangles/indices y colors.  
+* vertices: son las posiciones de los puntos que componen la malla, es un array de Vector3.  
+* triangles: son los indices que le van a indicar los vertices que tiene que unir y el orden. En el caso de las mallas de triángulos la unión se debe hacer en sentido horario.  
+* colors: es un array de tipo **Color** que indica el color de cada vertice.  
+
+
+
