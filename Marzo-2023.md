@@ -250,4 +250,8 @@ Shader "Custom/VertexColorBlend" {
         }
     }
 }
-~~~
+~~~  
+
+El resultado obtenido fue el siguiente:  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle_mesh_prueba1.png?raw=true)
