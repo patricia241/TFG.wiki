@@ -254,4 +254,9 @@ Shader "Custom/VertexColorBlend" {
 
 El resultado obtenido fue el siguiente:  
 
-![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle_mesh_prueba1.png?raw=true)
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle_mesh_prueba1.png?raw=true)  
+
+Hasta ahora el principal problema que encuentro es, ¿Cómo encuentro el orden de los triangles para unir correctamente los vértices? El actual PointCloud que publico es de una cámara **intel_realsense_r200**, la cuál ni si quiera sé si me está dando los puntos en orden. Por tanto, me he puesto a investigar si existen cámaras de profundidad que me den el point cloud ordenado para triangular y en efecto este es el listado de cámaras con dichas características:  
+* Intel RealSense D435  
+* ASUS Xtion PRO Live  
+* Microsoft Kinect
