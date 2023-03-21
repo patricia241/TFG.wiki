@@ -164,5 +164,90 @@ También es importante tener conocimiento de los componentes necesarios para vis
 * Mesh Filter: toma un Mesh como parámetro, guarda la forma (form) de cómo se va a mostrar en la escena.
 * Mesh Renderer: toma la geometría descrita por Mesh Filter y la renderiza en la posición descrita por el componente Transform (TF) del objeto.  
 
-En primer lugar para tener una primera toma de contacto con las mallas de triángulos he decidido hacer un script sencillo que me dibuje un cuadrado de un color a partir de dos triángulos.
+En primer lugar para tener una primera toma de contacto con las mallas de triángulos he decidido hacer un script sencillo que me dibuje un cuadrado de un color a partir de dos triángulos. El script es el siguiente:  
+### TriangleMesh.cs
+~~~
+using UnityEngine;
 
+public class TriangleMesh : MonoBehaviour
+{
+    void Start()
+    {
+        Vector3[] vertices = new Vector3[4];
+        Color[] colors = new Color[4];
+        int[] triangles = new int[6];
+
+        vertices[0] = new Vector3(0, 1, 0);
+        vertices[1] = new Vector3(1, 1, 0);
+        vertices[2] = new Vector3(0, 0, 0);
+        vertices[3] = new Vector3(1, 0, 0);
+
+        colors[0] = Color.red;
+        colors[1] = Color.red;
+        colors[2] = Color.red;
+        colors[3] = Color.blue;
+
+        triangles[0] = 0;
+        triangles[1] = 1;
+        triangles[2] = 2;
+        triangles[3] = 2;
+        triangles[4] = 1;
+        triangles[5] = 3;
+
+        Mesh  mesh = new Mesh();
+
+        mesh.vertices = vertices;
+        mesh.colors = colors;
+        mesh.triangles = triangles; 
+
+        GameObject gameObject = new GameObject("Mesh", typeof(MeshFilter), typeof(MeshRenderer));
+        gameObject.transform.localScale = new Vector3(30, 30, 1);
+
+        gameObject.GetComponent<MeshFilter>().mesh = mesh;
+        gameObject.GetComponent<MeshRenderer>().material = new Material(Shader.Find("Custom/VertexColorBlend"));
+    }
+}
+~~~  
+
+El Shader que he aplicado también lo he creado yo, se trata de un shader de vértices que utiliza la estructura appdata para definir los datos de entrada del vértice, que incluyen la posición del vértice y su color. La estructura v2f se utiliza para definir los datos de salida del vértice, que incluyen la posición del vértice transformada y el color del vértice.
+
+En la función vert, se transforma la posición del vértice a través de la matriz de transformación de objeto a clip y se guarda el color del vértice en la estructura de salida.
+
+En la función frag, se multiplica el color del vértice por 0.5 antes de devolver el color final. Esto hace que se mezclen los colores de los vértices, para cambiar la mezcla habría que jugar con la constante por la que multiplico.  
+
+### Custom/VertexColorBlend.shader  
+~~~
+Shader "Custom/VertexColorBlend" {
+    SubShader{
+        Tags { "Queue" = "Transparent" "RenderType" = "Transparent" }
+        Pass {
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+
+            struct appdata {
+                float4 vertex : POSITION;
+                float4 color : COLOR;
+            };
+
+            struct v2f {
+                float4 pos : SV_POSITION;
+                float4 color : COLOR;
+            };
+
+            v2f vert(appdata v) {
+                v2f o;
+                o.pos = UnityObjectToClipPos(v.vertex);
+                o.color = v.color;
+                return o;
+            }
+
+            fixed4 frag(v2f i) : SV_Target {
+                return i.color * 0.5; // multiplicar el color del vértice por 0.5 para la mezcla
+            }
+            ENDCG
+        }
+    }
+}
+~~~
