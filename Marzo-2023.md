@@ -164,3 +164,5 @@ También es importante tener conocimiento de los componentes necesarios para vis
 * Mesh Filter: toma un Mesh como parámetro, guarda la forma (form) de cómo se va a mostrar en la escena.
 * Mesh Renderer: toma la geometría descrita por Mesh Filter y la renderiza en la posición descrita por el componente Transform (TF) del objeto.  
 
+En primer lugar para tener una primera toma de contacto con las mallas de triángulos he decidido hacer un script sencillo que me dibuje un cuadrado de un color a partir de dos triángulos.
+
