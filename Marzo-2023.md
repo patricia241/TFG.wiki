@@ -258,7 +258,7 @@ El resultado obtenido fue el siguiente:
 
 Hasta ahora el principal problema que encuentro es, ¿Cómo encuentro el orden de los triangles para unir correctamente los vértices? El actual PointCloud que publico es de una cámara **intel_realsense_r200**, la cuál ni si quiera sé si me está dando los puntos en orden. Por tanto, he probado a pintar los primeros puntos en rojo para ver si estaba ordenado, efectivamente lo estaba. He hecho una prueba de crear una malla de triangulos a partir de unos puntos cualquiera para ver si era capaz de dibujar una malla de esas características, el script creado se llama **MeshCreator.cs** y se encuentra en la carpeta UnityScripts de este repositorio. El resultado fue el siguiente:  
 
-[GIF]  
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle-mesh-prueba.gif?raw=true)
 
 Esta idea fue abandonada en este momento ya que el resultado que obtendría de esta manera sería el de una sábana sobre objetos y no es el efecto que deseamos, la intención era dar la sensación de estar dentro de Gazebo pero llegados a este punto hemos visto que de este modo no llegaríamos al objetivo y le vamos a dar una vuelta de tuerca.  
 
