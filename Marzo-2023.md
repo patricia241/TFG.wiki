@@ -256,7 +256,12 @@ El resultado obtenido fue el siguiente:
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/triangle_mesh_prueba1.png?raw=true)  
 
-Hasta ahora el principal problema que encuentro es, ¿Cómo encuentro el orden de los triangles para unir correctamente los vértices? El actual PointCloud que publico es de una cámara **intel_realsense_r200**, la cuál ni si quiera sé si me está dando los puntos en orden. Por tanto, me he puesto a investigar si existen cámaras de profundidad que me den el point cloud ordenado para triangular y en efecto este es el listado de cámaras con dichas características:  
-* Intel RealSense D435  
-* ASUS Xtion PRO Live  
-* Microsoft Kinect
+Hasta ahora el principal problema que encuentro es, ¿Cómo encuentro el orden de los triangles para unir correctamente los vértices? El actual PointCloud que publico es de una cámara **intel_realsense_r200**, la cuál ni si quiera sé si me está dando los puntos en orden. Por tanto, he probado a pintar los primeros puntos en rojo para ver si estaba ordenado, efectivamente lo estaba. He hecho una prueba de crear una malla de triangulos a partir de unos puntos cualquiera para ver si era capaz de dibujar una malla de esas características, el script creado se llama **MeshCreator.cs** y se encuentra en la carpeta UnityScripts de este repositorio. El resultado fue el siguiente:  
+
+[GIF]  
+
+Esta idea fue abandonada en este momento ya que el resultado que obtendría de esta manera sería el de una sábana sobre objetos y no es el efecto que deseamos, la intención era dar la sensación de estar dentro de Gazebo pero llegados a este punto hemos visto que de este modo no llegaríamos al objetivo y le vamos a dar una vuelta de tuerca.  
+
+Voy a duplicar el mundo de Gazebo en Unity, es decir mi simulador real será Unity pero publicará la posición del headset y toda la información necesaria para que quien quiera trabajar con Gazebo pueda hacerlo y luego pueda cargarlo todo en Unity y verlo en VR. Para ello, el primer paso encontrar un importador de urdf para que el usuario pueda importar su robot fácilmente, tal y como lo haría en Gazebo y luego un importador de .world o diseñar una manera de poder importar en Unity el mismo mundo que tenemos en Gazebo de manera sencilla.
+
+# Reto 13: Buscar y añadir un paquete que permita importar URDF en Unity
