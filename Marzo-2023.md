@@ -306,4 +306,6 @@ Tras varios errores al ejecutar `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\
 En una nueva terminal de Visual Studio he ejecutado:  
 1. `C:\dev\ros2_humble\setup.ps1`
 2. `C:\dev\ws\install\setup.ps1`  
-3. `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf`
+3. `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf`  
+
+Con esto, ya he conseguido tener mi tiago.urdf en mi proyecto de Unity. Para que Unity pueda encontrar todas las mallas necesarias, hay que copiar todas las carpetas ***_description** en Assets\URDF de Unity.
