@@ -278,3 +278,4 @@ Me he instalado el paquete xacro en Windows, cómo lo he hecho:
 
 Para pasar de ´.xacro´ a ´.urdf´ ejecutar: `ros2 run xacro PATH_XACRO > PATH_URDF_DESTINO`, en mi caso me da el siguiente error:  
 
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/error_xacro.png?raw=true)
