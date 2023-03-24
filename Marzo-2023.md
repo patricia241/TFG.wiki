@@ -285,4 +285,4 @@ He descubierto que en Windows ros2 busca los paquetes Python en las rutas especi
 2. Ejecutar `C:\dev\ros2_humble\setup.bat`
 3. `echo %PYTHONPATH` 
 
-En mi caso, dicha variable contenía 
+En mi caso, dicha variable contenía ´C:\Python38\Lib\site-packages;C:\ci\ws\install\lib\python3.8\dist-packages;c:\dev\ros2_humble\Lib\site-packages´
