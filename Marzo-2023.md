@@ -166,7 +166,7 @@ También es importante tener conocimiento de los componentes necesarios para vis
 
 En primer lugar para tener una primera toma de contacto con las mallas de triángulos he decidido hacer un script sencillo que me dibuje un cuadrado de un color a partir de dos triángulos. El script es el siguiente:  
 ### TriangleMesh.cs
-~~~
+```c#
 using UnityEngine;
 
 public class TriangleMesh : MonoBehaviour
@@ -207,7 +207,7 @@ public class TriangleMesh : MonoBehaviour
         gameObject.GetComponent<MeshRenderer>().material = new Material(Shader.Find("Custom/VertexColorBlend"));
     }
 }
-~~~  
+```  
 
 El Shader que he aplicado también lo he creado yo, se trata de un shader de vértices que utiliza la estructura appdata para definir los datos de entrada del vértice, que incluyen la posición del vértice y su color. La estructura v2f se utiliza para definir los datos de salida del vértice, que incluyen la posición del vértice transformada y el color del vértice.
 
@@ -216,7 +216,7 @@ En la función vert, se transforma la posición del vértice a través de la mat
 En la función frag, se multiplica el color del vértice por 0.5 antes de devolver el color final. Esto hace que se mezclen los colores de los vértices, para cambiar la mezcla habría que jugar con la constante por la que multiplico.  
 
 ### Custom/VertexColorBlend.shader  
-~~~
+```c#
 Shader "Custom/VertexColorBlend" {
     SubShader{
         Tags { "Queue" = "Transparent" "RenderType" = "Transparent" }
@@ -250,7 +250,7 @@ Shader "Custom/VertexColorBlend" {
         }
     }
 }
-~~~  
+```  
 
 El resultado obtenido fue el siguiente:  
 
