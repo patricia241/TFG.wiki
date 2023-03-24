@@ -297,4 +297,5 @@ Esto puede ser debido a que cuando me descargué solo la carpeta tiago_decriptio
 4. `git checkout humble-devel`  
 5. `cd ..\..`  
 6. `colcon build --symlink-install`  
+
 Siempre que se compile un paquete de ros2 en Windows hacerlo en una Terminal de VisualStudio y con permisos de administrador.
