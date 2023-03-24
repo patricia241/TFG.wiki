@@ -314,4 +314,6 @@ Con esto, ya he conseguido tener mi tiago.urdf en mi proyecto de Unity. Para que
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/urdf-import_Unity2.png?raw=true)  
 
-Veremos como se crean en la carpeta URDF dos nuevas carpetas, meshes y Materials. En el caso de TiaGo salta un error del URDF-Importer en referencia a que tiene más de 64 articulaciones, pero aún así se carga sin problema, de momento voy a omitir dicho error.
+Veremos como se crean en la carpeta URDF dos nuevas carpetas, meshes y Materials. En el caso de TiaGo salta un error del URDF-Importer en referencia a que tiene más de 64 articulaciones, pero aún así se carga sin problema, de momento voy a omitir dicho error.  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/tiago_on_unity.gif?raw=true)
