@@ -283,6 +283,6 @@ Para pasar de ´.xacro´ a ´.urdf´ ejecutar: `ros2 run xacro xacro PATH_XACRO 
 He descubierto que en Windows ros2 busca los paquetes Python en las rutas especificadas en la variable de entorno PYTHONPATH, para consultar el contenido de esta variable:  
 1. Abrir una terminal CMD.
 2. Ejecutar `C:\dev\ros2_humble\setup.bat`
-3. `echo %PYTHONPATH` 
+3. `echo %PYTHONPATH%` 
 
 En mi caso, dicha variable contenía ´C:\ci\ws\install\lib\python3.8\dist-packages;c:\dev\ros2_humble\Lib\site-packages´, la primera ruta no existe en mi sistema, así que la solución que encontré fue coger el paquete yaml instalado con pip en ´C:\Python38\Lib\site-packages´ y moverlo a ´C:\dev\ros2_humble\Lib\site-packages´. De esta manera, al ejecutar el comando `ros2 run xacro xacro C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf` dejaba de dar el error anterior, pero ahora me daba el error:  
