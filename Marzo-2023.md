@@ -78,7 +78,7 @@ Esta imagen se puede encontrar en este repo en la carpeta wiki_images, con nombr
 ### Subir la intensidad de la luz neon del cubo que envuelve el botón señalado  
 
 Para este paso creé un nuevo script "ChangeIntensity.cs":  
-~~~
+```c#
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -108,7 +108,7 @@ public class ChangeIntensity : MonoBehaviour
         Debug.Log("Reseteando Intensidad a " + initColor);
     }
 }
-~~~
+```
 
 Este script toma el material del GameObject al que se añade como componente y se guarda el color inicial de emission en la función start que tan solo se ejcuta una vez. Luego, contiene dos funciones:
 - ChangeEmissionIntensity() se encarga de aumentar la intensidad del emission color en función del parámetro newEmissionIntensity seteado por el desarrollador.  
@@ -125,7 +125,7 @@ Por tanto, añado como componente a cada cubo este script y seteo intensidad 10,
 He creado en Fusion360 dos modelos 3D que representan el modo inmersivo (Logo de Gazebo con unas gafas VR dentro) y el modo de teleoperación (Joystick). Los he exprtado en formato **.fbx** que es el aceptado por Unity, los arrastro a la carpeta Assets de Unity y tan solo con arrastrarlo al mundo o a la ventana Hierarchy ya soy capaz de ver mi modelo. Lo oriento debidamente y hago un nuevo script para que roten.  
 
 **RotateObject.cs**
-~~~
+```c#
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -139,7 +139,7 @@ public class RotateObject : MonoBehaviour
     }
 }
 
-~~~
+```
 
 Este código simplemente rota el objeto 30 grados en el eje y respecto el mundo al que se le añade como componente, multiplico por Time.deltaTime para que la velocidad de giro sea la misma ya se ejecute en un ordenador u otro. Por tanto, añado este script como componente a ambos objetos 3D.  
 
