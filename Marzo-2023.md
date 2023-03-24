@@ -308,4 +308,10 @@ En una nueva terminal de Visual Studio he ejecutado:
 2. `C:\dev\ws\install\setup.ps1`  
 3. `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf`  
 
-Con esto, ya he conseguido tener mi tiago.urdf en mi proyecto de Unity. Para que Unity pueda encontrar todas las mallas necesarias, hay que copiar todas las carpetas ***_description** en Assets\URDF de Unity.
+Con esto, ya he conseguido tener mi tiago.urdf en mi proyecto de Unity. Para que Unity pueda encontrar todas las mallas necesarias, hay que copiar todas las carpetas ***_description** en Assets\URDF de Unity. Luego, click derecho sobre el tiago.urdf y sigo los siguientes pasos:  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/urdf-import_Unity.png?raw=true)  
+
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/urdf-import_Unity2.png?raw=true)  
+
+Veremos como se crean en la carpeta URDF dos nuevas carpetas, meshes y Materials. En el caso de TiaGo salta un error del URDF-Importer en referencia a que tiene más de 64 articulaciones, pero aún así se carga sin problema, de momento voy a omitir dicho error.
