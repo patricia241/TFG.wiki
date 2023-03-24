@@ -280,4 +280,7 @@ Para pasar de ´.xacro´ a ´.urdf´ ejecutar: `ros2 run xacro xacro PATH_XACRO 
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/error_xacro.png?raw=true)  
 
-He descubierto que en Windows 
+He descubierto que en Windows ros2 busca los paquetes Python en las rutas especificadas en la variable de entorno PYTHONPATH, para consultar el contenido de esta variable:  
+1. Abrir una terminal CMD.
+2. Ejecutar `C:\dev\ros2_humble\setup.bat`
+3. `echo %PYTHONPATH`
