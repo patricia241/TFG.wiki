@@ -291,3 +291,7 @@ package not found: "package 'tiago_description_calibration' not found, searching
 
 Esto puede ser debido a que cuando me descargué solo la carpeta tiago_decription no fuera la de la rama ros2, así que, me he clonado el repositorio 
 [TiaGo](https://github.com/pal-robotics/tiago_robot) y he seguido los siguientes pasos:  
+1. `cd C:\dev\ws\src` 
+2. `git clone https://github.com/pal-robotics/tiago_robot`  
+3. `cd tiago_robot`  
+4. `git checkout `
