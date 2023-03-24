@@ -276,6 +276,6 @@ Me he instalado el paquete xacro en Windows, cómo lo he hecho:
     * `cd C:\dev\ws` y ejecutar seguidamente `colcon build --symlink-install`.  
     * Tras la compilación se debe haber generado un ´setup.ps1´ en la carpeta ´C:\dev\ws\install´. Para usar este paquete con ros2 será necesario ejecutar ´C:\dev\ws\install\setup.ps1´.  
 
-Para pasar de ´.xacro´ a ´.urdf´ ejecutar: `ros2 run xacro PATH_XACRO > PATH_URDF_DESTINO`, en mi caso me da el siguiente error:  
+Para pasar de ´.xacro´ a ´.urdf´ ejecutar: `ros2 run xacro xacro PATH_XACRO > PATH_URDF_DESTINO`, en mi caso me da el siguiente error:  
 
 ![](https://github.com/patricia241/TFG/blob/main/wiki_images/error_xacro.png?raw=true)
