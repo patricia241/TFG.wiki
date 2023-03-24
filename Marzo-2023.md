@@ -301,4 +301,9 @@ Esto puede ser debido a que cuando me descargué solo la carpeta tiago_decriptio
 Siempre que se compile un paquete de ros2 en Windows hacerlo en una Terminal de VisualStudio y con permisos de administrador.  
 Tras varios errores al ejecutar `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf` por dependencias de otros paquetes de pal_robotics, he seguido los pasos anteriores para los siguientes paquetes:  
 * [pmb2_robot](https://github.com/pal-robotics/pmb2_robot/tree/humble-devel)  
-* [hey5_description](https://github.com/pal-robotics/hey5_description)
+* [hey5_description](https://github.com/pal-robotics/hey5_description)  
+
+En una nueva terminal de Visual Studio he ejecutado:  
+1. `C:\dev\ros2_humble\setup.ps1`
+2. `C:\dev\ws\install\setup.ps1`  
+3. `ros2 run xacro xacro C:\dev\ws\src\tiago_robot\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf`
