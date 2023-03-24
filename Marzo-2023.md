@@ -287,3 +287,4 @@ He descubierto que en Windows ros2 busca los paquetes Python en las rutas especi
 
 En mi caso, dicha variable contenía ´C:\ci\ws\install\lib\python3.8\dist-packages;c:\dev\ros2_humble\Lib\site-packages´, la primera ruta no existe en mi sistema, así que la solución que encontré fue coger el paquete yaml instalado con pip en ´C:\Python38\Lib\site-packages´ y moverlo a ´C:\dev\ros2_humble\Lib\site-packages´. De esta manera, al ejecutar el comando `ros2 run xacro xacro C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago_description\robots\tiago.urdf.xacro > C:\Users\patyc\GazeboNavigator_v2\Assets\URDF\tiago.urdf` dejaba de dar el error anterior, pero ahora me daba el error:  
 ´package not found: "package 'tiago_description_calibration' not found, searching: ['C:\\\\dev\\\\ws\\\\install\\\\xacro', 'C:\\\\dev\\\\ros2_humble', 'c:\\\\dev\\\\ros2_humble']"´´
+<span style="color:red">Este texto está en rojo</span>
