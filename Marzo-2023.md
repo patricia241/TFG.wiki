@@ -264,4 +264,14 @@ Esta idea fue abandonada en este momento ya que el resultado que obtendría de e
 
 Voy a duplicar el mundo de Gazebo en Unity, es decir mi simulador real será Unity pero publicará la posición del headset y toda la información necesaria para que quien quiera trabajar con Gazebo pueda hacerlo y luego pueda cargarlo todo en Unity y verlo en VR. Para ello, el primer paso encontrar un importador de urdf para que el usuario pueda importar su robot fácilmente, tal y como lo haría en Gazebo y luego un importador de .world o diseñar una manera de poder importar en Unity el mismo mundo que tenemos en Gazebo de manera sencilla.
 
-# Reto 13: Buscar y añadir un paquete que permita importar URDF en Unity
+# Reto 13: Buscar y añadir un paquete que permita importar URDF en Unity  
+
+En primer lugar, me he instalado el paquete [URDF-Importer](https://github.com/Unity-Technologies/URDF-Importer) en Unity siuiendo los pasos indicados en su README.md.  
+Después, he cogido el repositorio del robot [TiaGo](https://github.com/pal-robotics/tiago_robot) y me he descargado la carpeta tiago_description en Assets/URDF. Seguidamente, dentro de tiago_description/robots tenemos el modelo del robot, pero es un .urdf.xacro, para poder usar el paquete de Unity primero hay que pasar de xacro a urdf.  
+Me he instalado el paquete xacro en Windows, cómo lo he hecho:  
+1. En C:\dev he creado una carpeta ws\src y dentro me he clonado [xacro_pkg](https://github.com/ros/xacro/tree/ros2/).  
+2. Asegurarse que el paquete xacro está en la rama ros2, de lo contrario, acceder a la carpeta xacro y hacer `git checkout ros2`.
+3. El siguiente paso es compilar, para ello, es necesario abrir una PowerShell de Visual Studio con permisos de administrador:  
+    * Escribir `C:\dev\ros2_humble\setup.ps1` que es la ruta donde tengo instalado ros2 humble, setup.ps1 activa el entorno ros2.  
+    * `cd C:\dev\ws` y ejecutar seguidamente `colcon build --symlink-install`.  
+    * Tras la compilación se debe haber generado un ´setup.ps1´ en la carpeta ´C:\dev\ws\install´. Para usar este paquete con ros2 será necesario ejecutar ´C:\dev\ws\install\setup.ps1´.  
