@@ -316,4 +316,8 @@ Con esto, ya he conseguido tener mi tiago.urdf en mi proyecto de Unity. Para que
 
 Veremos como se crean en la carpeta URDF dos nuevas carpetas, meshes y Materials. En el caso de TiaGo salta un error del URDF-Importer en referencia a que tiene más de 64 articulaciones, pero aún así se carga sin problema, de momento voy a omitir dicho error.  
 
-![](https://github.com/patricia241/TFG/blob/main/wiki_images/tiago_on_unity.gif?raw=true)
+![](https://github.com/patricia241/TFG/blob/main/wiki_images/tiago_on_unity.gif?raw=true)  
+
+El error que había dicho que iba a omitir, no se puede omitir ya que no deja ejecutar, la solución podría ser o importar el robot por un lado y el brazo por otro y que sean 2 objetos Unity distintos y luego establecer la relación, o lo que hice que fue coger el .xacro del robot y poner que lo cargara sin brazos ya que no lo necesito. Con esto se solucionó este error.  
+Otro error que me surgió, es al darle al play un out of bounds de un array del script Controller.cs del paquete URDF-Importer, para solucionarlo cambié la forma de importarlo en Mesh Decomposer de VHACD a Unity.  
+Ahora tengo otro problema más, al darle al play el robot cae. 
