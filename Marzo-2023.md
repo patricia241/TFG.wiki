@@ -322,4 +322,6 @@ El error que había dicho que iba a omitir, no se puede omitir ya que no deja ej
 Otro error que me surgió, es al darle al play un out of bounds de un array del script Controller.cs del paquete URDF-Importer, para solucionarlo cambié la forma de importarlo en Mesh Decomposer de VHACD a Unity.  
 Ahora tengo otro problema más, al darle al play el robot cae. Esto lo he arreglado añadiendo un GameObject Plane que actúa como suelo, ya que mi robot se caía por causa de la gravedad y no había nada que lo detuviera.
 
-# Reto 14: Mover por topics el robot importado en Unity
+# Reto 14: Mover por topics el robot importado en Unity  
+
+Basándome en la pag.26 del TFG [Interfaz Inmersiva de realidad virtual para teleoperación](https://rua.ua.es/dspace/bitstream/10045/116749/1/Interfaz_inmersiva_de_realidad_virtual_para_la_teleope_Tovar_Martinez_Manuel.pdf), me he puesto a indagar en el proyecto [ROS#](https://github.com/siemens/ros-sharp), el cuál es bastante antiguo y no soporta ROS2, pero tiene unos scripts que sustituyen a lo que serían los plugin de Gazebo. Dentro del proyecto ROS# en el siguiente [path](https://github.com/siemens/ros-sharp/tree/master/com.siemens.ros-sharp/Assets/RosSharp/Scripts/RosBridgeClient/RosCommuncation) se encuentran dichos scripts, mi intención es seguir usando el proyecto ros-for-unity para la parte de ros, por lo que voy a coger los scripts necesarios de ROS# y los voy a reescribir para que funcionen con ros-for-unity.
