@@ -329,4 +329,6 @@ Tras muchos días de entender código de otros proyectos como [ROS#](https://git
 Algunas personas dirán, "Por qué se pone a reinventar la rueda si ya hay proyectos que han hecho lo que quiere", pues bien los proyectos que he encontrado tienen los siguientes problemas:  
 - ROS#: Solo funciona para ROS1, ahora mismo no hay nadie manteniendo este código ni actualizándolo
 - Unity Robotics Hub: No explica con claridad cómo implementar tus propios controladores, la parte de ROS es una conexión TCP con una API mucho menos intuitiva que la de ros2-for-unity que es igual que el ROS2 auténtico. Poca documentación sobre el soporte a ROS2 y sobre qué distros.  
-- ZeroSimROSUnity: No funciona con el actual editor de Unity.
+- ZeroSimROSUnity: No funciona con el actual editor de Unity. 
+
+Finalmente, he conseguido este reto gracias al [video](https://www.youtube.com/watch?v=QbLOtGbX1ro&ab_channel=hrithikverma) que me ha hecho descubrir el [AGVController](https://github.com/Unity-Technologies/Robotics-Nav2-SLAM-Example/blob/main/Nav2SLAMExampleProject/Assets/Scripts/AGVController.cs) del proyecto Robotics-Nav2-SLAM-Example. Lo que he hecho es copiarme dicho script y adaptarlo al ros para Unity que yo uso. Además, me dio un error de que el autor original obtenía el tiempo en el callback, cosa que Unity no permite, he borrado esa parte porque no me parecía muy importante.
